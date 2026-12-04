@@ -197,12 +197,6 @@ try {
       await form.locator('select[name="rideType"]').isVisible(),
       'Ride type is hidden on compact form',
     );
-    // Step-by-step form: passengers live on step 3.
-    await form.locator('input[name="name"]').fill('Test');
-    await form.getByRole('button', { name: 'Weiter', exact: true }).click();
-    await form.getByLabel('Start', { exact: false }).fill('Ratzeburg Markt');
-    await form.getByLabel('Ziel', { exact: false }).fill('Mölln Bahnhof');
-    await form.getByRole('button', { name: 'Weiter', exact: true }).click();
     check(
       (await form.locator('select[name="passengers"] option').count()) === 8,
       'Compact passenger choices do not include exactly 1–8',
@@ -250,8 +244,7 @@ try {
         (await form.locator('input[type="tel"]').count()) === 0,
         'WhatsApp asks for a telephone number',
       );
-      const next = () => form.getByRole('button', { name: 'Weiter', exact: true }).click();
-      await next();
+      await form.getByRole('button', { name: 'Per WhatsApp anfragen', exact: true }).click();
       check(await form.getByRole('alert').isVisible(), 'Missing required-field error');
       await name
         .evaluate(
@@ -266,22 +259,16 @@ try {
         'Invalid form opened an external app',
       );
       await name.fill(data.name);
-      await next();
       await form.getByLabel('Start', { exact: false }).fill(data.pickup);
       await form.getByLabel('Ziel', { exact: false }).fill(data.destination);
-      await next();
       await date.fill('2000-06-20');
       await time.fill(data.time);
       await passengers.selectOption(data.passengers);
-      await next();
-      check(
-        (await page.evaluate(() => window.__qaOpened)).length === 0 && (await date.isVisible()),
-        'Past date accepted',
-      );
+      await form.getByLabel('Anmerkung', { exact: false }).fill(data.wishes);
+      await form.getByRole('button', { name: 'Per WhatsApp anfragen', exact: true }).click();
+      check((await page.evaluate(() => window.__qaOpened)).length === 0, 'Past date accepted');
       await date.fill(data.date);
       await assertInputsFit(page, `${route}: filled inputs`);
-      await next();
-      await form.getByLabel('Anmerkung', { exact: false }).fill(data.wishes);
       await form.getByRole('button', { name: 'Per WhatsApp anfragen', exact: true }).click();
       const wa = new URL((await page.evaluate(() => window.__qaOpened)).at(-1).url);
       const message = wa.searchParams.get('text');
@@ -346,8 +333,11 @@ try {
       );
       await form.getByRole('radio', { name: 'WhatsApp', exact: true }).check();
       check(
-        (await form.locator('input[type="tel"]').count()) === 0,
-        'Changing channel keeps phone visible',
+        (await form.locator('input[type="tel"]').count()) === 0 &&
+          (await name.inputValue()) === data.name &&
+          (await date.inputValue()) === data.date &&
+          (await passengers.inputValue()) === '8',
+        'Changing channel loses values or keeps phone visible',
       );
       await form.getByRole('button', { name: 'Per WhatsApp anfragen', exact: true }).click();
       const returned = new URL(
