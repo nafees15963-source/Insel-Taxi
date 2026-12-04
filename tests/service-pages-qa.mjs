@@ -62,21 +62,22 @@ try {
       };
     });
     const form = page.locator('.ride-form');
-    await form.locator('button[type="submit"]').click();
+    const next = () => form.getByRole('button', { name: 'Weiter', exact: true }).click();
+    await next();
     assert.ok(await form.getByRole('alert').isVisible());
     assert.equal((await page.evaluate(() => window.__opened)).length, 0);
     await form.locator('input[name="name"]').fill('Anna Müller');
+    await next();
     await form.getByLabel('Start', { exact: false }).fill('Am Markt 4, Ratzeburg');
     await form.getByLabel('Ziel', { exact: false }).fill('Lübeck Bahnhof');
+    await next();
     await form.locator('input[type="date"]').fill('2099-06-20');
     await form.locator('input[type="time"]').fill('12:30');
-    await form.locator('textarea[name="wishes"]').fill('Details & Wünsche');
     if (type === 'Kurierfahrt') {
       assert.equal(await form.locator('select[name="passengers"]').count(), 0);
-      await form.locator('select[name="rideType"]').selectOption('Taxifahrt');
-      assert.ok(await form.locator('select[name="passengers"]').isVisible());
-      await form.locator('select[name="rideType"]').selectOption(type);
     } else await form.locator('select[name="passengers"]').selectOption('8');
+    await next();
+    await form.locator('textarea[name="wishes"]').fill('Details & Wünsche');
     await form.locator('button[type="submit"]').click();
     const wa = new URL((await page.evaluate(() => window.__opened)).at(-1));
     assert.equal(wa.origin, 'https://wa.me');
