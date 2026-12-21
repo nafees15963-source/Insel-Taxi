@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   },
   description:
     'Regional und bundesweit unterwegs. Taxi per WhatsApp, E-Mail oder Telefon anfragen. Geschäftsreisen, Krankenfahrten, Fernfahrten und Flughafentransfers. Ausland auf Anfrage. Telefon 04541 802080.',
+  // Nachweis für die Google Search Console, muss dauerhaft stehen bleiben
+  verification: { google: '_zqfsjCzlGyvlHA0_B5BUAJsZDFQlUaMw7ImUK2lRbQ' },
   robots: launchReady ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     type: 'website',
