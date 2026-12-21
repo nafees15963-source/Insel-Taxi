@@ -3,7 +3,6 @@ import type { RideType } from '@/lib/booking';
 export type ServicePageContent = {
   title: string;
   description: string;
-  eyebrow: string;
   heading: string;
   intro: string;
   rideType: RideType;
@@ -18,14 +17,12 @@ export const servicePages = {
     title: 'Taxi & Alltagsfahrten in Ratzeburg',
     description:
       'Taxi für Alltag, Termine und längere Strecken in Ratzeburg anfragen. Informationen zum Fuhrpark und eigenes Formular für WhatsApp oder E-Mail.',
-    eyebrow: 'Taxi & Alltagsfahrten',
-    heading: 'Ihr Alltag. Ihr Ziel. Ihre Taxifahrt.',
+    heading: 'Zum Einkauf, zum Bahnhof, zu Freunden',
     intro:
-      'Zum Einkauf, zum Bahnhof, zu Freunden oder zu einem wichtigen Termin: Fragen Sie Ihre Fahrt in Ratzeburg und Umgebung direkt bei uns an. Auch längere Strecken fahren wir nach persönlicher Abstimmung.',
+      'Fragen Sie Ihre Fahrt in Ratzeburg und Umgebung direkt bei uns an. Auch längere Strecken fahren wir nach persönlicher Abstimmung.',
     rideType: 'Taxifahrt',
     formTitle: 'Taxifahrt anfragen',
-    formHint:
-      'Geben Sie Ihre Abholadresse und die gewünschte Abholzeit an. Besondere Wünsche ergänzen Sie einfach in der Anmerkung.',
+    formHint: 'Zum Beispiel Kindersitz, viel Gepäck oder Rückfahrt',
     sections: [
       {
         title: 'Für die täglichen Wege und größere Vorhaben',
@@ -33,7 +30,7 @@ export const servicePages = {
         items: [
           'Einkäufe, Besuche und private Termine',
           'Fahrten zum oder vom Bahnhof',
-          'Längere private Fahrten – regional und bundesweit',
+          'Längere private Fahrten, regional und bundesweit',
           'Eine Rückfahrt können Sie gleich mit anfragen',
         ],
       },
@@ -43,7 +40,7 @@ export const servicePages = {
       },
       {
         title: 'Abholort und Fahrpreis persönlich klären',
-        text: 'Eine vollständige Adresse mit Hausnummer hilft uns bei der Abholung. Bei Bahnhöfen oder größeren Gebäuden können Sie einen Treffpunkt in der Anmerkung ergänzen. Fragen zum Fahrpreis besprechen wir anhand Ihrer Strecke; die Tarifinformationen finden Sie auf unserer Fahrpreisseite.',
+        text: 'Eine vollständige Adresse mit Hausnummer hilft uns bei der Abholung. Bei Bahnhöfen oder größeren Gebäuden können Sie einen Treffpunkt bei den Wünschen ergänzen. Fragen zum Fahrpreis besprechen wir anhand Ihrer Strecke; die Tarifinformationen finden Sie auf unserer Fahrpreisseite.',
       },
     ],
     questions: [
@@ -55,22 +52,20 @@ export const servicePages = {
       {
         question: 'Wie frage ich eine Hin- und Rückfahrt an?',
         answer:
-          'Tragen Sie die erste Fahrt in das Formular ein. Die gewünschte Rückfahrt mit Datum, Uhrzeit und Abholort können Sie in der Anmerkung ergänzen.',
+          'Tragen Sie die erste Fahrt in das Formular ein. Die gewünschte Rückfahrt mit Datum, Uhrzeit und Abholort können Sie bei den Wünschen ergänzen.',
       },
     ],
   },
   geschaeftsfahrten: {
-    title: 'Geschäftsfahrten in Ratzeburg – regional & bundesweit',
+    title: 'Geschäftsfahrten in Ratzeburg, regional & bundesweit',
     description:
       'Geschäftsfahrten für Mitarbeitende, Geschäftsreisende und Gäste persönlich abstimmen. Eigene Leistungsseite mit Anfrageformular für Insel Taxi Ratzeburg.',
-    eyebrow: 'Geschäftsfahrten',
-    heading: 'Der nächste Termin beginnt mit einem guten Weg.',
+    heading: 'Geschäftsfahrten durch ganz Deutschland',
     intro:
       'Ob Kundentermin, Besuch im Unternehmen oder längere Geschäftsreise: Wir fahren Geschäftsreisende, Mitarbeitende und Gäste regional und bundesweit. Die Einzelheiten vereinbaren Sie direkt mit uns.',
     rideType: 'Geschäftsfahrt',
     formTitle: 'Geschäftsfahrt anfragen',
-    formHint:
-      'Tragen Sie die gewünschte Fahrt ein. Firma, Treffpunkt und Wünsche zur Rechnung können Sie in der Anmerkung ergänzen.',
+    formHint: 'Zum Beispiel Firma, Treffpunkt oder Rechnung',
     sections: [
       {
         title: 'Unterwegs für Ihr Unternehmen',
@@ -95,27 +90,26 @@ export const servicePages = {
       {
         question: 'Kann ich für einen Gast oder Mitarbeitenden anfragen?',
         answer:
-          'Ja. Geben Sie Ihren Namen als anfragende Person an und beschreiben Sie den Treffpunkt in der Anmerkung. Weitere Angaben zur Abholung stimmen wir direkt mit Ihnen ab.',
+          'Ja. Geben Sie Ihren Namen als anfragende Person an und beschreiben Sie den Treffpunkt bei den Wünschen. Weitere Angaben zur Abholung stimmen wir direkt mit Ihnen ab.',
       },
       {
         question: 'Kann ich mehrere Termine oder eine Rückfahrt anfragen?',
         answer:
-          'Ja. Ergänzen Sie die gewünschten weiteren Fahrten in der Anmerkung oder besprechen Sie Ihren Ablauf telefonisch mit uns. Jede Fahrt wird persönlich bestätigt.',
+          'Ja. Ergänzen Sie die gewünschten weiteren Fahrten bei den Wünschen oder besprechen Sie Ihren Ablauf telefonisch mit uns. Jede Fahrt wird persönlich bestätigt.',
       },
     ],
   },
   kinderfahrten: {
-    title: 'Kinderfahrten in Ratzeburg – persönlich abstimmen',
+    title: 'Kinderfahrten in Ratzeburg, persönlich abstimmen',
     description:
       'Kinderfahrten zu Schule, Sport und Terminen in Ratzeburg anfragen. Kindersitz, Abholung und Übergabe vorab besprechen. Mit eigenem Anfrageformular.',
-    eyebrow: 'Kinderfahrten',
-    heading: 'Die Wege Ihrer Familie. Gemeinsam geplant.',
+    heading: 'Kinderfahrten, vorher genau besprochen',
     intro:
       'Zur Schule, zum Sport oder zu einem Termin: Eltern und Erziehungsberechtigte können Kinderfahrten bei uns anfragen. Abholung, passende Sitzmöglichkeiten und Übergabe besprechen wir vor der Fahrt persönlich.',
     rideType: 'Kinderfahrt',
     formTitle: 'Kinderfahrt anfragen',
     formHint:
-      'Bitte geben Sie den Namen der anfragenden erwachsenen Person an. Einen benötigten Kindersitz oder eine Begleitperson können Sie in der Anmerkung nennen.',
+      'Zum Beispiel Kindersitz oder Begleitperson. Bitte Ihren eigenen Namen angeben, nicht den des Kindes',
     sections: [
       {
         title: 'Fahrten passend zu Ihrem Familienalltag',
@@ -140,7 +134,7 @@ export const servicePages = {
       {
         question: 'Kann ich eine regelmäßige Fahrt anfragen?',
         answer:
-          'Ja. Nennen Sie die gewünschten Wochentage und Zeiten in der Anmerkung oder rufen Sie uns an. Die Verfügbarkeit und den Ablauf stimmen wir mit Ihnen ab.',
+          'Ja. Nennen Sie die gewünschten Wochentage und Zeiten bei den Wünschen oder rufen Sie uns an. Die Verfügbarkeit und den Ablauf stimmen wir mit Ihnen ab.',
       },
       {
         question: 'Kann ein Kind ohne erwachsene Begleitung mitfahren?',
@@ -150,17 +144,15 @@ export const servicePages = {
     ],
   },
   kurierfahrten: {
-    title: 'Kurierfahrten in Ratzeburg – Dokumente & Sendungen',
+    title: 'Kurierfahrten in Ratzeburg: Dokumente & Sendungen',
     description:
       'Kurierfahrt für Dokumente, Pakete oder Waren anfragen. Abholung, Ziel und Sendungsdetails persönlich klären. Eigenes Formular mit WhatsApp und E-Mail.',
-    eyebrow: 'Kurierfahrten',
-    heading: 'Wenn etwas auf den Weg muss.',
+    heading: 'Kurierfahrten für Dokumente und Pakete',
     intro:
       'Dokumente, Pakete oder Waren: Fragen Sie eine Kurierfahrt in Ratzeburg, in der Region oder über eine längere Strecke bei uns an. Wir besprechen, ob Ihre Sendung transportiert werden kann und wie die Übergabe erfolgt.',
     rideType: 'Kurierfahrt',
     formTitle: 'Kurierfahrt anfragen',
-    formHint:
-      'Start und Ziel sind die Abhol- und Lieferadresse. Beschreiben Sie die Sendung mit Anzahl, ungefähren Maßen und Gewicht in der Anmerkung.',
+    formHint: 'Bitte Anzahl, ungefähre Maße und Gewicht der Sendung nennen',
     sections: [
       {
         title: 'Ihre Sendung und der gewünschte Weg',
@@ -178,7 +170,7 @@ export const servicePages = {
       },
       {
         title: 'Abholung, Übergabe und Preis',
-        text: 'Die Uhrzeit im Formular ist Ihre gewünschte Abholzeit. Einen gewünschten Liefertermin können Sie in der Anmerkung ergänzen. Treffpunkte, erreichbare Ansprechpersonen, Übergabe und Preis vereinbaren wir vor dem Transport persönlich. Eine feste Lieferzeit wird durch das Absenden des Formulars noch nicht zugesagt.',
+        text: 'Die Uhrzeit im Formular ist Ihre gewünschte Abholzeit. Einen gewünschten Liefertermin können Sie bei den Wünschen ergänzen. Treffpunkte, erreichbare Ansprechpersonen, Übergabe und Preis vereinbaren wir vor dem Transport persönlich. Eine feste Lieferzeit wird durch das Absenden des Formulars noch nicht zugesagt.',
       },
     ],
     questions: [
@@ -191,6 +183,82 @@ export const servicePages = {
         question: 'Kann jede Sendung mitgenommen werden?',
         answer:
           'Ob ein Transport möglich ist, hängt von Art, Größe, Gewicht und Anforderungen der Sendung ab. Bitte stimmen Sie diese Angaben vorab mit uns ab.',
+      },
+    ],
+  },
+  krankenfahrten: {
+    title: 'Krankenfahrten regional & bundesweit, einfach anfragen',
+    description:
+      'Krankenfahrt zum Arzt, zur Klinik oder zur Behandlung anfragen. Einfaches Formular, persönliche Abstimmung und Hilfe per Telefon.',
+    heading: 'Zum Arzt, zur Reha, zur Dialyse',
+    intro:
+      'Wir fahren Sie zu Praxis, Klinik und regelmäßigen Behandlungen, in Ratzeburg und bundesweit. Fragen zu Hilfsmitteln, Unterstützung oder Abrechnung klären wir am besten am Telefon.',
+    rideType: 'Krankenfahrt',
+    formTitle: 'Krankenfahrt anfragen',
+    formHint: 'Zum Beispiel Rückfahrt oder Rollator. Bitte keine Diagnosen eintragen',
+    sections: [
+      {
+        title: 'Welche Fahrten Sie anfragen können',
+        text: 'Eine Krankenfahrt ist eine Taxifahrt zu oder von einer medizinischen Einrichtung. Eine medizinische Betreuung während der Fahrt ist damit nicht verbunden.',
+        items: [
+          'Arzt- und Kliniktermine',
+          'Regelmäßige Behandlungen, etwa Dialyse',
+          'Fahrten zur Reha',
+          'Abholung nach einem Klinikaufenthalt',
+          'Hin- und Rückfahrten nach Absprache',
+        ],
+      },
+      {
+        title: 'Welche Unterlagen Sie brauchen',
+        text: 'Wenn Ihre Krankenkasse die Fahrt bezahlen soll, können eine ärztliche Verordnung und eine vorherige Genehmigung erforderlich sein. Klären Sie vor der Fahrt mit Ihrer Praxis und Ihrer Krankenkasse, welche Unterlagen Sie benötigen.',
+      },
+      {
+        title: 'Wer die Kosten übernimmt',
+        text: 'Eine Kostenübernahme hängt von den persönlichen Voraussetzungen und der Fahrt ab. Wir können dazu keine pauschale Zusage machen. Auch mögliche gesetzliche Zuzahlungen sollten Sie vorher klären. Die Abrechnung und die erforderlichen Unterlagen stimmen Sie bitte vorab telefonisch mit uns ab.',
+      },
+    ],
+    questions: [
+      {
+        question: 'Soll ich Diagnosen oder Unterlagen mitschicken?',
+        answer:
+          'Nein. Bitte senden Sie keine Diagnosen oder medizinischen Unterlagen über das Formular. Für die erste Abstimmung genügen Strecke, Tag und Uhrzeit.',
+      },
+    ],
+  },
+  flughafentransfer: {
+    title: 'Flughafentransfer regional & bundesweit',
+    description:
+      'Flughafentransfer einfach per WhatsApp oder E-Mail anfragen. Start, Ziel und Abholzeit angeben. SUV bis 6 und Großraumtaxi bis 8 Fahrgäste.',
+    heading: 'Von der Haustür zum Flughafen',
+    intro:
+      'Fragen Sie Ihren Transfer nach Hamburg oder Lübeck an. Hannover, Berlin und weitere Flughäfen fahren wir nach Absprache.',
+    rideType: 'Flughafentransfer',
+    formTitle: 'Flughafentransfer anfragen',
+    formHint: 'Zum Beispiel Flugnummer, Gepäck, Kindersitz oder Rückfahrt',
+    sections: [
+      {
+        title: 'Hin, zurück oder beides',
+        text: 'Teilen Sie uns Ihre Abholadresse, den Flughafen und die gewünschte Abholzeit mit. Wir besprechen die Fahrt und die Verfügbarkeit mit Ihnen.',
+        items: [
+          'Fahrten zum und vom Flughafen',
+          'Hin- und Rückfahrt gemeinsam anfragen',
+          'Personen und Gepäck vorab abstimmen',
+        ],
+      },
+      {
+        title: 'Welche Uhrzeit Sie angeben',
+        text: 'Tragen Sie die gewünschte Abholzeit ein. Berücksichtigen Sie die empfohlenen Ankunftszeiten Ihrer Fluggesellschaft. Wenn Sie unsicher sind, rufen Sie uns bitte an.',
+      },
+      {
+        title: 'Wenn wir Sie am Flughafen abholen',
+        text: 'Ihre Flugnummer können Sie bei den Wünschen ergänzen. Eine automatische Flugüberwachung findet über diese Website nicht statt. Änderungen teilen Sie uns bitte direkt mit.',
+      },
+    ],
+    questions: [
+      {
+        question: 'Wie viele Personen und wie viel Gepäck passen mit?',
+        answer:
+          'Der SUV bietet bis zu 6 Fahrgästen Platz, das Großraumtaxi bis zu 8. Größeres Gepäck und Kindersitze stimmen wir vorab persönlich mit Ihnen ab.',
       },
     ],
   },

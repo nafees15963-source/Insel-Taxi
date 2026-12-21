@@ -1,18 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource/manrope/latin-400.css';
-import '@fontsource/manrope/latin-500.css';
-import '@fontsource/manrope/latin-600.css';
-import '@fontsource/manrope/latin-700.css';
-import '@fontsource/manrope/latin-800.css';
+import '@fontsource-variable/golos-text';
 import './globals.css';
-import { Header, Footer } from '@/components/shell';
-import { MapsProvider } from '@/components/maps';
+import { Fuss } from '@/components/fuss';
+import { Kopfzeile, Schnellkontakt } from '@/components/rahmen';
 import { company, launchReady, siteUrl } from '@/config/company';
-import { whatsappLink, emailLink } from '@/lib/booking';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Insel Taxi Ratzeburg | Regional & bundesweit unterwegs',
+    default: 'Insel Taxi Ratzeburg | Taxi Tag und Nacht, regional und bundesweit',
     template: '%s | Insel Taxi Ratzeburg',
   },
   description:
@@ -24,11 +19,16 @@ export const metadata: Metadata = {
     siteName: company.name,
     title: company.name,
     description:
-      'Ihre Fahrt – regional und bundesweit. Einfach per WhatsApp, E-Mail oder Telefon anfragen.',
+      'Ihre Fahrt, regional und bundesweit. Einfach per WhatsApp, E-Mail oder Telefon anfragen.',
   },
   icons: { icon: '/logo-original.png', apple: '/logo-original.png' },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#14263D' };
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#0c1f2b',
+};
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const schema = {
     '@context': 'https://schema.org',
@@ -66,31 +66,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="de">
       <body>
-        <MapsProvider>
-          <a href="#main" className="skip-link">
-            Zum Inhalt springen
-          </a>
-          <Header />
-          <noscript>
-            <style>{'.ride-form,.fare-calculator,.menu-toggle{display:none!important}'}</style>
-            <div className="container">
-              <p className="notice">
-                Ihre Fahrt können Sie direkt telefonisch unter{' '}
-                <a href={`tel:${company.phone}`}>{company.phoneDisplay}</a> oder{' '}
-                <a href={whatsappLink()}>per WhatsApp</a> oder{' '}
-                <a href={emailLink()}>per E-Mail anfragen</a>.
-              </p>
-            </div>
-          </noscript>
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
-          />
-        </MapsProvider>
+        <noscript>
+          <style>{'.menue{display:flex!important}'}</style>
+        </noscript>
+        <a href="#main" className="sprung">
+          Zum Inhalt springen
+        </a>
+        <Kopfzeile />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Fuss />
+        <Schnellkontakt />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
+        />
       </body>
     </html>
   );

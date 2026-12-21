@@ -2,3 +2,9 @@
 node_modules
 work
 package-lock.json
+src/theme/insel.css
+src/theme/insel.js
+src/theme/insel.d.ts
+src/theme/insel.css.d.ts
+src/theme/astryx.css
+src/config/strecken.ts

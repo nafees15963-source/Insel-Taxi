@@ -1,6 +1,6 @@
 # Insel Taxi Ratzeburg
 
-Umgesetzter Website-Relaunch mit Next.js App Router, React, TypeScript, lokal ausgelieferter Manrope und Lucide-Icons. Keine Fahrzeugbilder, keine Tracking-Skripte, keine Datenbank. Der Schwerpunkt liegt auf WhatsApp-, E-Mail-Anfragen und Telefonkontakt.
+Umgesetzter Website-Relaunch mit Next.js App Router, React, TypeScript, lokal ausgelieferter Golos Text und Lucide-Icons. Berechnete 3D-Bilder statt Fotos, keine Tracking-Skripte, keine Datenbank. Der Schwerpunkt liegt auf WhatsApp-, E-Mail-Anfragen und Telefonkontakt.
 
 **Für die Einrichtung ohne Vorkenntnisse:** [Schritt-für-Schritt-Anleitung](docs/EINRICHTUNG.md).
 
@@ -29,61 +29,47 @@ Dieses Projekt ist ein lauffähiger Arbeitsstand mit bewusst gesperrter Suchmasc
 
 ## Befehle
 
-| Befehl | Zweck |
-| --- | --- |
-| `npm run dev` | Entwicklungsserver, Port 3000 |
-| `npm run build` | Produktions-Build inklusive TypeScript-Prüfung |
-| `npm start` | Produktionsserver, vorher bauen |
-| `npm run lint` | ESLint ohne Warnungen |
-| `npm run typecheck` | TypeScript separat prüfen |
-| `npm test` | Tests für WhatsApp, Validierung, Tariflogik und Routen-API |
+| Befehl                 | Zweck                                                          |
+| ---------------------- | -------------------------------------------------------------- |
+| `npm run dev`          | Entwicklungsserver, Port 3000                                  |
+| `npm run build`        | Produktions-Build inklusive TypeScript-Prüfung                 |
+| `npm start`            | Produktionsserver, vorher bauen                                |
+| `npm run lint`         | ESLint ohne Warnungen                                          |
+| `npm run typecheck`    | TypeScript separat prüfen                                      |
+| `npm test`             | Tests für WhatsApp, Validierung, Tariflogik und Routen-API     |
 | `npm run test:browser` | Browserprüfung aller Seiten; laufender Produktionsserver nötig |
-| `npm run format` | Quellcode formatieren |
-| `npm run format:check` | Formatierung prüfen |
+| `npm run format`       | Quellcode formatieren                                          |
+| `npm run format:check` | Formatierung prüfen                                            |
 
 ## Aufbau
 
-- `src/app`: 13 Inhaltsseiten, Fehlerseiten, Sitemap, robots.txt, Route-API
-- `src/components`: gemeinsame Navigation, Footer, Formulare, Datenschutzfreigabe, Rechner
+- `src/app`: Inhaltsseiten, Fehlerseiten, Sitemap, robots.txt
+- `src/components`: Kopfzeile, feste Kontaktleiste, WhatsApp-Formular, Stadtmodell, Fahrzeuge, Wegweiser
+- `src/config/strecken.ts`: Linien und Schilder für die berechneten Bilder
 - `src/config/company.ts`: Kontaktdaten, angebotene Flughafenziele, Logo- und Profilkonfiguration
 - `src/config/tariff.ts`: zentrale Tarifkonfiguration mit Verifizierungssperre
 - `src/lib/booking.ts`: Datentypen, Validierung und URL-codierte WhatsApp-Nachrichten
-- `src/lib/fare.ts`: Berechnung mit Kilometerstufen, Wartezeit und Zuschlag
 - `tests`: automatisierte fachliche Tests
+- `scripts/relief`: Skripte, mit denen die 3D-Bilder berechnet wurden (nicht für den Betrieb nötig)
 - `docs`: Einrichtung, Quellen, offene Angaben und Prüfbericht
 
 ## Funktionen
 
-Die Startseite verlinkt über „Zum WhatsApp-Formular“ direkt auf `#whatsapp-formular`. Die Anfrageformulare zeigen einen grünen Chat-Kopf mit WhatsApp-Zeichen, eine Nachrichtenvorschau und einen grünen WhatsApp-Button. Die Vorschau aktualisiert sich aus den Eingaben; gesendet wird erst in der gewählten App. Direkte Kontaktlinks (einschließlich der festen mobilen Leiste) verwenden dagegen `wa.me/NUMMER` ohne Text und `mailto:ADRESSE` ohne Betreff oder Nachricht. Anruf-Buttons sind gelb. Das WhatsApp-Zeichen stammt aus Simple Icons (CC0); das Firmenlogo bleibt unverändert.
+Die Anfrage läuft als Chat in sechs Fragen (Name, Abholort, Ziel, Tag und Zeit, Personen, Wunsch). Jede Antwort lässt sich ändern, am Ende öffnet „In WhatsApp senden“ die fertige Nachricht. Gesendet wird erst in der App. Die Knöpfe „WhatsApp“ und „Anrufen“ in Kopfzeile und unterer Handy-Leiste öffnen WhatsApp beziehungsweise das Telefon direkt. Das WhatsApp-Zeichen stammt aus Simple Icons (CC0); das Firmenlogo bleibt unverändert.
 
-Jede der sechs Leistungskarten öffnet eine eigene Informationsseite mit Anfrageformular: `/taxifahrten`, `/krankenfahrten`, `/flughafentransfer`, `/geschaeftsfahrten`, `/kinderfahrten` und `/kurierfahrten`. Der Fahrttyp ist passend vorbelegt. Bei Kurierfahrten entfällt die Personenzahl; Sendungsdetails gehören in die Anmerkung.
+Jede der sechs Leistungen (Menü „Leistungen“ und Liste auf der Startseite) öffnet eine eigene Informationsseite mit Anfrageformular: `/taxifahrten`, `/krankenfahrten`, `/flughafentransfer`, `/geschaeftsfahrten`, `/kinderfahrten` und `/kurierfahrten`. Der Fahrttyp ist passend vorbelegt. Bei Kurierfahrten entfällt die Personenzahl; Sendungsdetails gehören in die Anmerkung.
 
-Die Gestaltung greift das Original-Logo mit goldenen Wellen, hellen Flächen und dunkelblauer Schrift auf. Dekorative Bewegung respektiert `prefers-reduced-motion`. Auf der Startseite stehen „Ihr Ziel. Unser Weg.“ und ein Fuhrpark mit SUV für bis zu 6 bzw. Großraumtaxi für bis zu 8 Fahrgäste.
+Hinter der ganzen Website liegt fest ein weißes 3D-Modell von Ratzeburg auf dunklem Petrol. Darüber liegen die Abschnitte als feste Flächen in Weiß, Petrol und dem Gelb aus dem Logo. Gelb ist die einzige Akzentfarbe, das WhatsApp-Grün bleibt dem Formular vorbehalten. Alle Farben stehen am Anfang von `src/app/globals.css`. Bewegung respektiert `prefers-reduced-motion`.
 
-Alle Fahrtformulare – auch Krankenfahrt und Flughafentransfer – zeigen dieselben übersichtlichen Felder direkt an: Name, Fahrttyp, Start, Ziel, Datum, Uhrzeit, Personen (1–8) und eine optionale Anmerkung. Der Fahrttyp ist passend zur Seite vorbelegt. WhatsApp benötigt keine separate Telefonnummer; bei E-Mail-Anfragen kommt ein Pflichtfeld für Rückfragen hinzu. Die Auswahl öffnet einen `wa.me`-Link oder einen E-Mail-Entwurf mit den eingegebenen Daten. Es wird nichts automatisch an Insel Taxi gesendet, nichts als bestätigt dargestellt und keine Onlinezahlung verlangt. Der Nutzer muss die Nachricht selbst in WhatsApp senden. Alle Seiten bieten `tel:`-Links.
+Alle Fahrtformulare – auch Krankenfahrt und Flughafentransfer – fragen Schritt für Schritt dieselben Angaben ab: Name, Fahrttyp, Start, Ziel, Datum, Uhrzeit, Personen (1–8) und eine optionale Anmerkung. Der Fahrttyp ist passend zur Seite vorbelegt. WhatsApp benötigt keine separate Telefonnummer; bei E-Mail-Anfragen kommt ein Pflichtfeld für Rückfragen hinzu. Die Auswahl öffnet einen `wa.me`-Link oder einen E-Mail-Entwurf mit den eingegebenen Daten. Es wird nichts automatisch an Insel Taxi gesendet, nichts als bestätigt dargestellt und keine Onlinezahlung verlangt. Der Nutzer muss die Nachricht selbst in WhatsApp senden. Alle Seiten bieten `tel:`-Links.
 
 Die Formulare speichern Eingaben nur im Browser-Arbeitsspeicher. Medizinische Diagnosen werden nicht abgefragt. Es gibt keine Registrierung und keine Buchungsdatenbank.
-
-## Google-Dienste – optional
-
-Vollständige Beschreibung: [Einrichtung](docs/EINRICHTUNG.md#google-maps-freiwillig-einrichten).
-
-| Variable | Wo sichtbar? | Freizuschaltende APIs |
-| --- | --- | --- |
-| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Öffentlich im Browser, zwingend einschränken | Maps JavaScript API, Places API (New) |
-| `GOOGLE_ROUTES_API_KEY` | Nur auf dem Server | Routes API |
-
-Ein Google-Cloud-Projekt mit aktivierter Abrechnung ist für diese APIs nötig. Google legt Preise und Kontingente fest. Es werden keine aktuellen Gebühren versprochen.
-
-Adressvorschläge nutzen `AutocompleteSuggestion` mit Session-Token. Die Google-Bibliothek lädt erst nach ausdrücklicher Freigabe in einem nativen Dialog. Diese gilt für den Seitenbesuch und kann im Footer widerrufen werden. Der Widerruf lädt die Seite neu und verwirft ungesendete Formulareingaben. Die API `/api/route` leitet ausschließlich Start und Ziel weiter. Keine Kartenansicht wird unnötig eingebettet.
-
-Ohne Keys: manuelle Adresseingabe, WhatsApp und Telefon funktionieren. Im Rechner kann eine Entfernung manuell eingegeben werden; eine Dauer wird dafür nicht erfunden. Ein fehlender oder fehlerhafter Google-Dienst führt zu einer verständlichen Meldung.
 
 ## Tarifstatus
 
 Der Betreiber hat die Verordnung vom 25.09.2026 (gültig ab 01.10.2026) bereitgestellt. Die Werte sind in `src/config/tariff.ts` zentral hinterlegt: Grundpreis 5,50 €, werktags 06–22 Uhr 2,90 €/km für die ersten 3 km, danach 2,70 €/km; nachts sowie sonn-/feiertags 3,20 €/km, danach 2,90 €/km. Wartezeit 50 €/h, Großraumzuschlag unter den tariflichen Voraussetzungen 12 €. Die Originalverordnung wird unter `public/tarife/kreisverordnung-2026-10-01.pdf` ausgeliefert.
 
-Die Berechnung steht zurückhaltend in einem geschlossenen Abschnitt unter `/fahrpreis`, nicht im Hero oder als großer Startseiten-Rechner. Nutzer wählen das Tarifgebiet und die passende Tarifzeit ausdrücklich. Für Ziele außerhalb des Kreises oder unklare Zuordnung wird kein Betrag berechnet: laut § 1 Abs. 3 ist der Preis vor Fahrtbeginn für die gesamte Strecke zu vereinbaren; ohne Vereinbarung gilt der Kreistarif als vereinbart. Die UI zeigt nur Grundpreis und angegebene besetzte Strecke, keine Anfahrt, Wartezeit oder besondere Ausstattung. Der tatsächliche Gesamtpreis kann deutlich höher liegen. Tarifwechsel während einer Fahrt und genaue Taxameter-Schaltereignisse werden nicht simuliert.
+Es gibt keinen Preisrechner. `/fahrpreis` zeigt die amtlichen Tarifwerte. Fahrten aus dem Kreis hinaus werden vor der Abfahrt fest vereinbart.
 
 ## E-Mail-Anfragen
 
@@ -110,9 +96,6 @@ TLS und Reverse Proxy entsprechend dem gewählten Anbieter einrichten. Unter HTT
 - `.env.local` und Secrets sind ignoriert; keine realen Schlüssel liegen im Quellcode.
 - Sicherheitsheader in `next.config.ts`: CSP, Frame-Schutz, MIME-Schutz, Referrer- und Permissions-Policy.
 - Die CSP erlaubt die für Next.js erforderlichen Inline-Skripte. Sie ist kein vollständiger Ersatz für Eingabevalidierung; für einen strengeren Betrieb sind Nonces möglich.
-- Google-Routen: Origin-Prüfung, Größenlimit, Validierung, Timeout, kleine Antwort mit `no-store`, keine eigenen Adresslogs.
-- Das eingebaute Anfragebudget von 30 Routenberechnungen pro Minute gilt pro Serverprozess. In einem skalierten/serverlosen Betrieb ist zusätzlich ein zentraler Hosting-/WAF-Limiter erforderlich. Google-API-Quoten unbedingt begrenzen, Budgetwarnungen allein begrenzen keine Kosten.
-- API-Schlüssel separat und mit passenden API-/Domain-/Serverbeschränkungen erstellen.
 - Provider-Logs und Datenschutzvereinbarungen vor öffentlichem Betrieb prüfen.
 
 ## Original-Logo

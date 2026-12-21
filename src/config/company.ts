@@ -22,18 +22,7 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:30
   '',
 );
 export const launchReady = process.env.NEXT_PUBLIC_LAUNCH_READY === 'true';
-export const airports = [
-  'Hamburg (HAM)',
-  'Lübeck (LBC)',
-  'Hannover (HAJ) – auf Anfrage',
-  'Berlin Brandenburg (BER) – auf Anfrage',
-  'Anderer Flughafen – auf Anfrage',
-];
 export const nav = [
-  { href: '/', label: 'Startseite' },
-  { href: '/leistungen', label: 'Leistungen' },
-  { href: '/krankenfahrten', label: 'Krankenfahrten' },
-  { href: '/flughafentransfer', label: 'Flughafentransfer' },
-  { href: '/fahrpreis', label: 'Tarife' },
+  { href: '/fahrpreis', label: 'Tarif' },
   { href: '/kontakt', label: 'Kontakt' },
 ];

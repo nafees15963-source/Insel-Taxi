@@ -1,19 +1,16 @@
 'use client';
-import { CallButton } from '@/components/ui';
+import { SeitenKopf } from '@/components/hero';
+import { AnrufKnopf } from '@/components/ui';
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
-    <div className="not-found">
-      <div className="container">
-        <h1>Ein kurzer Zwischenstopp.</h1>
-        <p>
-          Diese Seite konnte nicht geladen werden. Versuchen Sie es erneut oder rufen Sie uns direkt
-          an.
-        </p>
-        <button className="button button-navy" onClick={reset}>
-          Erneut versuchen
+    <SeitenKopf title="Diese Seite ist gerade liegen geblieben">
+      <p>Versuchen Sie es noch einmal oder rufen Sie uns direkt an.</p>
+      <div className="knoepfe">
+        <button className="btn btn--gelb" type="button" onClick={reset}>
+          Noch einmal laden
         </button>
-        <CallButton />
+        <AnrufKnopf />
       </div>
-    </div>
+    </SeitenKopf>
   );
 }

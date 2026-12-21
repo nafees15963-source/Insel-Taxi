@@ -1,12 +1,12 @@
-import { ServicePage } from '@/components/service-page';
+import { Leistung } from '@/components/leistung';
 import { servicePages } from '@/config/service-pages';
 
-const content = servicePages.kurierfahrten;
+const inhalt = servicePages.kurierfahrten;
 export const metadata = {
-  title: content.title,
-  description: content.description,
+  title: inhalt.title,
+  description: inhalt.description,
   alternates: { canonical: '/kurierfahrten' },
 };
 export default function Page() {
-  return <ServicePage content={content} />;
+  return <Leistung inhalt={inhalt} />;
 }

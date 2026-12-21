@@ -1,5 +1,16 @@
 # Prüfbericht
 
+## Neue Website, 21.12.2026
+
+- `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`
+- `npm run test:browser`: alle Seiten in sechs Breiten von 320 bis 1920 Pixel, Barrierefreiheit mit axe bei 390 und 1440, WhatsApp- und E-Mail-Anfrage bis zur fertigen Nachricht, Wegweiser, Menü per Tastatur, Animation anhalten, Ansicht ohne JavaScript
+- WhatsApp und E-Mail werden im Test abgefangen, es wurde keine echte Nachricht gesendet.
+- Nicht geprüft: echte iPhones und Android-Geräte, Safari und Firefox.
+
+Alles Folgende betrifft die frühere Fassung der Website, auch die Dateien in `docs/reports`.
+
+## Prüfbericht
+
 ## Aktualisierung vom 1. November 2026
 
 - Produktionsbuild und TypeScript erfolgreich; ESLint ohne Fehler/Warnungen; Formatierung geprüft.

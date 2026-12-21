@@ -8,7 +8,7 @@
 
 ## Für die optionalen Zusatzfunktionen
 
-- **Google Maps/Places Browser-Key** und **Google Routes Server-Key**: getrennt erstellen und einschränken. Ohne Keys bleibt die Website nutzbar.
+- **Sitzplätze**: Die Fahrzeugmodelle zeigen 8 und 6 Gästeplätze schematisch. Anordnung bitte mit den echten Fahrzeugen vergleichen.
 - **Google-Unternehmensprofil**: echten Profil-/Bewertungslink bestätigen. Kein beliebiger Suchlink und kein erfundener Place-ID-Wert verwendet.
 
 ## Sinnvoll zu bestätigen

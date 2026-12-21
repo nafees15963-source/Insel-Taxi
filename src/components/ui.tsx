@@ -1,131 +1,46 @@
 import Link from 'next/link';
-import { ArrowUpRight, Phone, Mail, ArrowRight, Check } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import { company } from '@/config/company';
-import { whatsappLink, emailLink } from '@/lib/booking';
-import { WhatsAppIcon } from './whatsapp-icon';
-import type { ReactNode } from 'react';
-export function WhatsAppButton({
-  children = 'Per WhatsApp anfragen',
-  message,
-  className = '',
+import { whatsappLink } from '@/lib/booking';
+
+export function AnfrageKnopf({
+  href = '/#buchen',
+  children = 'Fahrt anfragen',
 }: {
-  children?: ReactNode;
-  message?: string;
-  className?: string;
+  href?: string;
+  children?: React.ReactNode;
 }) {
   return (
-    <a
-      className={`button button-whatsapp ${className}`}
-      href={whatsappLink(message)}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <WhatsAppIcon size={20} />
+    <Link className="btn btn--gelb" href={href}>
       {children}
-      <ArrowUpRight size={17} className="button-end" aria-hidden="true" />
-    </a>
-  );
-}
-export function EmailButton({
-  children = 'Per E-Mail anfragen',
-  message,
-  className = '',
-}: {
-  children?: ReactNode;
-  message?: string;
-  className?: string;
-}) {
-  return (
-    <a className={`button button-outline ${className}`} href={emailLink(message)}>
-      <Mail size={19} aria-hidden="true" />
-      {children}
-    </a>
-  );
-}
-export function CallButton({
-  children = 'Jetzt anrufen',
-  className = '',
-}: {
-  children?: ReactNode;
-  className?: string;
-}) {
-  return (
-    <a className={`button button-call ${className}`} href={`tel:${company.phone}`}>
-      <Phone size={19} aria-hidden="true" />
-      {children}
-    </a>
-  );
-}
-export function TextLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link className="text-link" href={href}>
-      {children}
-      <ArrowRight size={17} aria-hidden="true" />
     </Link>
   );
 }
-export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+/** Führt zum Formular, das die WhatsApp-Nachricht Schritt für Schritt schreibt. */
+export function WhatsAppAnfrage({ href = '/#buchen' }: { href?: string }) {
   return (
-    <p className={`eyebrow ${light ? 'eyebrow-light' : ''}`}>
-      <span />
+    <Link className="btn btn--gelb" href={href}>
+      <WhatsAppIcon size={24} />
+      Per WhatsApp anfragen
+    </Link>
+  );
+}
+export function AnrufKnopf() {
+  return (
+    <a className="btn btn--dunkel" href={`tel:${company.phone}`}>
+      <Phone size={22} strokeWidth={1.75} aria-hidden />
+      <span className="visually-hidden">Anrufen: </span>
+      {company.phoneDisplay}
+    </a>
+  );
+}
+/** Öffnet den Chat direkt, ohne vorbereiteten Text. */
+export function WhatsAppKnopf({ children = 'WhatsApp öffnen' }: { children?: React.ReactNode }) {
+  return (
+    <a className="btn btn--gelb" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+      <WhatsAppIcon size={24} />
       {children}
-    </p>
-  );
-}
-export function PageIntro({
-  eyebrow,
-  title,
-  children,
-}: {
-  eyebrow: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="page-intro">
-      <div className="container">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1>{title}</h1>
-        <div className="intro-copy">{children}</div>
-      </div>
-    </div>
-  );
-}
-export function CheckList({ items }: { items: string[] }) {
-  return (
-    <ul className="check-list">
-      {items.map((x) => (
-        <li key={x}>
-          <Check size={18} aria-hidden="true" />
-          {x}
-        </li>
-      ))}
-    </ul>
-  );
-}
-export function ContactStrip() {
-  return (
-    <section className="contact-strip">
-      <div className="container contact-strip-inner">
-        <div>
-          <Eyebrow light>Persönlich für Sie da</Eyebrow>
-          <h2>
-            Wohin es auch geht.
-            <br />
-            Wir sind für Sie da.
-          </h2>
-          <p>Per WhatsApp oder E-Mail anfragen – oder direkt mit uns sprechen.</p>
-        </div>
-        <div className="contact-strip-actions">
-          <WhatsAppButton />
-          <a className="contact-big-phone" href={`tel:${company.phone}`}>
-            <Phone size={24} aria-hidden="true" />
-            {company.phoneDisplay}
-          </a>
-          <span>Täglich, rund um die Uhr erreichbar</span>
-          <EmailButton />
-        </div>
-      </div>
-    </section>
+    </a>
   );
 }

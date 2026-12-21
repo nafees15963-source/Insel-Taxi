@@ -1,71 +1,58 @@
-import { PageIntro, CallButton, WhatsAppButton, EmailButton } from '@/components/ui';
-import { FareCalculator } from '@/components/fare-calculator';
-import { tariff } from '@/config/tariff';
+import { AnfrageKnopf, AnrufKnopf } from '@/components/ui';
+import { SeitenKopf } from '@/components/hero';
+import { Tarif } from '@/components/tarif';
+
 export const metadata = {
   title: 'Tarife & Fahrpreise',
   description:
-    'Fahrpreise für regionale und bundesweite Fahrten persönlich abstimmen. Aktueller Kreistarif und optionale unverbindliche Streckenschätzung.',
+    'Taxitarif im Kreis Herzogtum Lauenburg ab 1. Oktober 2026: Grundpreis, Kilometerpreise und Zuschläge. Preise für Fernfahrten persönlich abstimmen.',
   alternates: { canonical: '/fahrpreis' },
 };
 export default function Page() {
   return (
     <>
-      <PageIntro eyebrow="Persönlich planen. Klar abstimmen." title="Tarife & Fahrpreise">
-        <p>
-          Ob Geschäftsreise, Krankenfahrt, Flughafentransfer oder lange Strecke: Fragen Sie uns nach
-          dem voraussichtlichen Gesamtpreis. Wir berücksichtigen Ihre Strecke und die konkreten
-          Anforderungen. Fahrten ins Ausland sind auf Anfrage möglich.
-        </p>
-      </PageIntro>
-      <section className="page-content">
-        <div className="container prose-narrow">
-          <div className="fare-contact-options">
-            <WhatsAppButton>Fahrt & Preis anfragen</WhatsAppButton>
-            <EmailButton />
-            <CallButton />
+      <SeitenKopf title="Was Ihre Fahrt kostet">
+        <p>Im Kreis gilt der amtliche Tarif, für weite Fahrten vereinbaren wir den Preis vorher.</p>
+      </SeitenKopf>
+      <Tarif />
+      <section className="wissen">
+        <div className="container wissen__raster">
+          <div className="wissen__teil">
+            <h2>Was der Tarif noch regelt</h2>
+            <div>
+              <p>
+                Für Fahrten im Geltungsbereich gilt die Kreisverordnung Herzogtum Lauenburg vom 25.
+                September 2026, gültig ab 1. Oktober 2026. Der Taxameter schaltet in Schritten von
+                0,10 € weiter.
+              </p>
+              <ul>
+                <li>
+                  Eine Anfahrt kann unter den Voraussetzungen des § 2 Absatz 4 berechnet werden
+                </li>
+                <li>Besondere Ausstattung kann nach Aufwand hinzukommen</li>
+                <li>Übliches Gepäck wird nach Maßgabe von § 5 unentgeltlich befördert</li>
+              </ul>
+            </div>
           </div>
-          <div className="prose">
-            <h2>Regionaler Taxitarif – verständlich erklärt</h2>
-            <p>
-              Für Fahrten im Geltungsbereich gilt die Kreisverordnung Herzogtum Lauenburg vom 25.
-              September 2026, gültig ab 1. Oktober 2026. Für Ziele außerhalb des Geltungsbereichs
-              wird das Entgelt für die gesamte Strecke vor Fahrtbeginn vereinbart. Kommt keine
-              Vereinbarung zustande, sieht § 1 Absatz 3 den Kreistarif als vereinbart vor.
-            </p>
-            <ul>
-              <li>Grundpreis: 5,50 €.</li>
-              <li>Werktags 06–22 Uhr: bis 3 km 2,90 €/km, danach 2,70 €/km.</li>
-              <li>22–06 Uhr sowie sonn- und feiertags: bis 3 km 3,20 €/km, danach 2,90 €/km.</li>
-              <li>Wartezeit: 50,00 €/Stunde; Taxameter-Fortschaltung: 0,10 €.</li>
-              <li>
-                Großraumzuschlag bei mehr als vier Fahrgästen im entsprechend zugelassenen Fahrzeug:
-                12,00 €. Verfügbarkeit bitte anfragen.
-              </li>
-              <li>
-                Eine Anfahrt kann unter den Voraussetzungen des § 2 Absatz 4 berechnet werden.
-                Besondere Ausstattung kann nach Aufwand hinzukommen. Übliches Gepäck wird nach
-                Maßgabe von § 5 unentgeltlich befördert.
-              </li>
-            </ul>
-            <a href={tariff.sourceUrl} target="_blank" rel="noopener noreferrer">
-              Vollständige Tarifverordnung als PDF ansehen
-            </a>
-            <h2>Für lange Strecken sprechen wir persönlich mit Ihnen.</h2>
-            <p>
-              Ein Kilometerwert allein sagt wenig über Ihren Gesamtpreis aus. Abholort, Anfahrt,
-              Wartezeiten, Strecke und besondere Wünsche können relevant sein. Eine
-              Krankenfahrt-Schätzung ist zudem keine Zusage zur Kostenübernahme durch eine
-              Krankenkasse.
-            </p>
+          <div className="wissen__teil">
+            <h2>Wenn die Fahrt weiter geht</h2>
+            <div>
+              <p>
+                Für Ziele außerhalb des Geltungsbereichs wird das Entgelt für die gesamte Strecke
+                vor Fahrtbeginn vereinbart. Kommt keine Vereinbarung zustande, sieht § 1 Absatz 3
+                den Kreistarif als vereinbart vor.
+              </p>
+              <p>
+                Abholort, Anfahrt, Wartezeiten und besondere Wünsche spielen eine Rolle. Bei
+                Krankenfahrten ist eine Preisauskunft keine Zusage zur Kostenübernahme durch eine
+                Krankenkasse.
+              </p>
+              <div className="knoepfe">
+                <AnfrageKnopf href="/fahrt-anfragen">Fahrt und Preis anfragen</AnfrageKnopf>
+                <AnrufKnopf />
+              </div>
+            </div>
           </div>
-          <details className="optional-calculator">
-            <summary>Optional: unverbindliche Streckenschätzung öffnen</summary>
-            <p className="field-note">
-              Nur für die ausgewählte Tarifzeit und bis zu vier Fahrgäste innerhalb des Kreises.
-              Kein Angebot und kein Höchstpreis.
-            </p>
-            <FareCalculator />
-          </details>
         </div>
       </section>
     </>

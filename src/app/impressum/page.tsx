@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PageIntro } from '@/components/ui';
+import { SeitenKopf } from '@/components/hero';
 import { company } from '@/config/company';
 
 export const metadata = {
@@ -11,11 +11,11 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-      <PageIntro eyebrow="Unternehmensangaben" title="Impressum">
+      <SeitenKopf title="Impressum">
         <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).</p>
-      </PageIntro>
-      <section className="page-content">
-        <div className="container prose-narrow">
+      </SeitenKopf>
+      <section className="recht">
+        <div className="container">
           <nav className="legal-nav" aria-label="Impressum – Inhalt">
             <a href="#anbieter">Anbieter</a>
             <a href="#kontakt">Kontakt</a>

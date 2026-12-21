@@ -1,26 +1,28 @@
-import { PageIntro } from '@/components/ui';
+import { SeitenKopf } from '@/components/hero';
 import { company } from '@/config/company';
 
 export const metadata = {
   title: 'Datenschutz',
   description:
-    'Datenschutzerklärung von Insel Taxi: Hosting, Fahrtanfragen per WhatsApp, E-Mail und Telefon, freiwillige Google-Dienste und Ihre Rechte.',
+    'Datenschutzerklärung von Insel Taxi: Hosting, Fahrtanfragen per WhatsApp, E-Mail und Telefon und Ihre Rechte.',
   alternates: { canonical: '/datenschutz' },
 };
 export default function Page() {
   return (
     <>
-      <PageIntro eyebrow="Ihre Daten. Verständlich erklärt." title="Datenschutzerklärung">
-        <p>Informationen zu Ihrem Websitebesuch und Ihrer Fahrtanfrage. Stand: 1. November 2026.</p>
-      </PageIntro>
-      <section className="page-content">
-        <div className="container prose-narrow">
+      <SeitenKopf title="Datenschutzerklärung">
+        <p>
+          Informationen zu Ihrem Websitebesuch und Ihrer Fahrtanfrage. Stand: 21. Dezember 2026.
+        </p>
+      </SeitenKopf>
+      <section className="recht">
+        <div className="container">
           <nav className="legal-nav" aria-label="Datenschutz – Inhalt">
             <a href="#verantwortlicher">Verantwortlicher</a>
             <a href="#hosting">Website & Hosting</a>
             <a href="#formulare">Formulare</a>
             <a href="#whatsapp">WhatsApp</a>
-            <a href="#google">Google-Dienste</a>
+            <a href="#karten">Karten</a>
             <a href="#rechte">Ihre Rechte</a>
           </nav>
           <div className="prose">
@@ -65,11 +67,6 @@ export default function Page() {
               <li>
                 <strong>Gesetzliche Pflichten:</strong> Art. 6 Abs. 1 Buchst. c DSGVO, insbesondere
                 für steuer- und handelsrechtliche Aufbewahrungspflichten.
-              </li>
-              <li>
-                <strong>Freiwillige Zusatzfunktionen:</strong> Art. 6 Abs. 1 Buchst. a DSGVO
-                aufgrund Ihrer Einwilligung. Für einwilligungspflichtige Zugriffe auf Ihr Endgerät
-                gilt zusätzlich § 25 Abs. 1 TDDDG.
               </li>
             </ul>
 
@@ -212,62 +209,12 @@ export default function Page() {
               Voraussetzungen für die konkrete Abrechnung vorliegen.
             </p>
 
-            <h2 id="google">8. Freiwillige Google-Dienste</h2>
+            <h2 id="karten">8. Karten</h2>
             <p>
-              Sofern eingerichtet, können Sie Google-Adressvorschläge freiwillig aktivieren. Ohne
-              Freigabe werden keine Google-Adressvorschläge geladen und keine Routen an Google
-              übermittelt. Die Fahrtanfrage funktioniert weiterhin mit manueller Adresseingabe.
-            </p>
-            <p>
-              Bei Freigabe wird die Google-Maps-JavaScript-Schnittstelle geladen. Google erhält
-              technische Verbindungsdaten, insbesondere IP-Adresse und Browserinformationen.
-              Adresssuchtexte können während Ihrer Eingabe an Google Places übermittelt werden. Bei
-              einer anschließend von Ihnen ausgelösten Routenberechnung sendet unser Server Start-
-              und Zieladresse an Google Routes. Name, Telefonnummer und Anmerkungen werden von
-              dieser Routenfunktion nicht übertragen. Die Anwendung speichert Routenergebnisse nicht
-              dauerhaft.
-            </p>
-            <p>
-              Für Google-Dienste im EWR ist grundsätzlich Google Ireland Limited, Gordon House,
-              Barrow Street, Dublin 4, Irland, zuständig. Google LLC und weitere Unternehmen der
-              Google-Gruppe können beteiligt sein. Eine Verarbeitung in den USA und anderen
-              Drittländern ist möglich. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1
-              Buchst. a DSGVO und, soweit Informationen auf Ihrem Endgerät gespeichert oder
-              ausgelesen werden, § 25 Abs. 1 TDDDG.
-            </p>
-            <p>
-              Die Freigabe wird nur für den aktuellen Seitenbesuch im Arbeitsspeicher gehalten. Über
-              „Datenschutzeinstellungen“ im Footer können Sie sie widerrufen. Dabei wird die Seite
-              neu geladen, damit bereits geladene Google-Komponenten nicht weiterarbeiten;
-              ungesendete Formulareingaben werden zurückgesetzt. Der Widerruf gilt für die Zukunft
-              und lässt die Rechtmäßigkeit der vorherigen Verarbeitung unberührt.
-            </p>
-            <p>
-              Weitere Informationen:{' '}
-              <a
-                href="https://policies.google.com/privacy?hl=de"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Google-Datenschutzerklärung
-              </a>
-              ,{' '}
-              <a
-                href="https://policies.google.com/privacy/frameworks?hl=de"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                internationale Datenübermittlungen bei Google
-              </a>{' '}
-              und{' '}
-              <a
-                href="https://maps.google.com/help/terms_maps/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Google Maps-Nutzungsbedingungen
-              </a>
-              .
+              Das Deutschlandrelief auf dieser Website ist ein Bild, das wir selbst aus freien
+              Höhendaten berechnet haben. Es wird von unserer Website ausgeliefert. Beim Ansehen
+              wird keine Verbindung zu einem Kartendienst hergestellt, und Ihr Standort wird nicht
+              abgefragt.
             </p>
 
             <h2>9. Cookies, Schriften und externe Links</h2>
@@ -275,8 +222,7 @@ export default function Page() {
               Die Website-Anwendung setzt keine eigenen Analyse- oder Werbecookies ein und verwendet
               keine eigenen Tracking- oder Analyseprogramme. Schriftdateien und Symbole werden lokal
               ausgeliefert. Es gibt keine automatisch geladenen Bewertungswidgets oder
-              Social-Media-Feeds. Freigegebene Google-Dienste können eigene technische
-              Verarbeitungen auslösen, wie in Abschnitt 8 beschrieben.
+              Social-Media-Feeds.
             </p>
             <p>
               Bei externen Links verlassen Sie unsere Website. Erst beim Aufruf stellt Ihr Browser
@@ -382,8 +328,7 @@ export default function Page() {
             <p>
               Diese Website trifft keine automatisierten Entscheidungen mit rechtlicher Wirkung im
               Sinne von Art. 22 DSGVO und betreibt kein Profiling. Eine Anfrage wird persönlich
-              bearbeitet. Eine Fahrpreisschätzung ersetzt keine Buchungsbestätigung und keine
-              verbindliche Preisvereinbarung.
+              bearbeitet.
             </p>
           </div>
         </div>

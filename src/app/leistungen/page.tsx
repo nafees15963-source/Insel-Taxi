@@ -1,7 +1,10 @@
-import { PageIntro, ContactStrip } from '@/components/ui';
-import { Fleet, Services } from '@/components/sections';
+import { Buchen } from '@/components/buchen';
+import { AlleLeistungen } from '@/components/fahrten';
+import { Fahrzeuge } from '@/components/fahrzeuge';
+import { SeitenKopf } from '@/components/hero';
+
 export const metadata = {
-  title: 'Leistungen – Taxi, Krankenfahrten & Transfers',
+  title: 'Leistungen: Taxi, Krankenfahrten & Transfers',
   description:
     'Taxi, Krankenfahrten, Flughafentransfers, Geschäfts-, Kinder- und Kurierfahrten in Ratzeburg. Fahrt direkt per WhatsApp, E-Mail oder Telefon anfragen.',
   alternates: { canonical: '/leistungen' },
@@ -9,24 +12,19 @@ export const metadata = {
 export default function Page() {
   return (
     <>
-      <PageIntro eyebrow="Für jeden Anlass der passende Weg" title="Unsere Leistungen.">
+      <SeitenKopf title="Sechs Arten, mit uns zu fahren">
         <p>
-          Für Ihre täglichen Wege, wichtige Termine und die nächste Reise. In Ratzeburg, im Kreis
-          Herzogtum Lauenburg und bundesweit. Fahrten ins Ausland auf Anfrage. Wählen Sie eine
-          Leistung für weitere Informationen und das passende Anfrageformular.
+          In Ratzeburg, im Kreis Herzogtum Lauenburg und bundesweit. Fahrten ins Ausland auf
+          Anfrage.
         </p>
-      </PageIntro>
-      <section className="page-content">
+      </SeitenKopf>
+      <section className="wissen">
         <div className="container">
-          <Services full />
-          <p className="notice">
-            Fahrgäste, Kindersitze, Hilfsmittel und größere Gepäckmengen stimmen wir vorab
-            persönlich mit Ihnen ab. Auch längere Strecken planen wir passend zu Ihrer Anfrage.
-          </p>
+          <AlleLeistungen />
         </div>
       </section>
-      <Fleet />
-      <ContactStrip />
+      <Fahrzeuge />
+      <Buchen />
     </>
   );
 }

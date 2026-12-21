@@ -7,8 +7,6 @@ import {
   emailLink,
   whatsappLink,
 } from '../src/lib/booking';
-import { estimateFare } from '../src/lib/fare';
-import { tariff, nightTariff, type Tariff } from '../src/config/tariff';
 const booking = {
   ...emptyBooking,
   name: 'Jörg Weiß',
@@ -135,37 +133,6 @@ test('all ride types appear in the request even when changed from a page preset'
     assert.deepEqual(validateBooking(changed), {});
     assert.ok(bookingMessage(changed, 'medical').includes(`Fahrttyp: ${rideType}`));
   }
-});
-test('unverified tariff never produces a fare', () => {
-  assert.equal(estimateFare(10, 0, { ...tariff, verified: false }), null);
-});
-// Synthetic fixture only; these are deliberately NOT actual Ratzeburg tariff values.
-const fixture: Tariff = {
-  verified: true,
-  validFrom: '2099-01-01',
-  sourceUrl: 'https://example.test',
-  checkedAt: '2099-01-01',
-  base: 2,
-  bands: [
-    { upToKm: 3, perKm: 4 },
-    { upToKm: null, perKm: 2 },
-  ],
-  waitingPerHour: 12,
-  surcharge: 1,
-};
-test('price structure accounts for tier boundaries, waiting and surcharge', () => {
-  assert.equal(estimateFare(3, 0, fixture), 15);
-  assert.equal(estimateFare(5, 10, fixture), 21);
-  assert.throws(() => estimateFare(-1, 0, fixture));
-  assert.throws(() => estimateFare(NaN, 0, fixture));
-});
-
-test('provided 2026 ordinance: day/night bands, 10-cent rounding and waiting', () => {
-  assert.equal(estimateFare(3, 0, tariff), 14.2);
-  assert.equal(estimateFare(10, 0, tariff), 33.1);
-  assert.equal(estimateFare(10, 0, nightTariff), 35.4);
-  assert.equal(estimateFare(12.5, 0, tariff), 39.9);
-  assert.equal(estimateFare(10, 60, tariff), 83.1);
 });
 test('email draft preserves complete booking data without sending', () => {
   const message = bookingMessage(

@@ -1,19 +1,13 @@
-import Link from 'next/link';
-import { CallButton } from '@/components/ui';
+import { SeitenKopf } from '@/components/hero';
+import { AnfrageKnopf, AnrufKnopf } from '@/components/ui';
 export default function NotFound() {
   return (
-    <div className="not-found">
-      <div className="container">
-        <p className="eyebrow">404 · Hier geht es nicht weiter</p>
-        <h1>Ein anderer Weg führt zum Ziel.</h1>
-        <p>
-          Diese Seite gibt es nicht. Starten Sie auf der Startseite oder rufen Sie uns direkt an.
-        </p>
-        <Link className="button button-navy" href="/">
-          Zur Startseite
-        </Link>
-        <CallButton />
+    <SeitenKopf title="Hier endet die Straße">
+      <p>Diese Seite gibt es nicht. Von der Startseite kommen Sie überall hin.</p>
+      <div className="knoepfe">
+        <AnfrageKnopf href="/">Zur Startseite</AnfrageKnopf>
+        <AnrufKnopf />
       </div>
-    </div>
+    </SeitenKopf>
   );
 }
