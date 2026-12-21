@@ -132,7 +132,7 @@ export function Formular({
         >
           <div className="chat__kopf">
             <span className="chat__bild">
-              <Image src="/logo-zeichen.png" alt="" width={371} height={480} sizes="30px" />
+              <Image src="/logo-marke.png" alt="" width={372} height={480} sizes="30px" />
             </span>
             <p>
               <strong>{company.name}</strong>

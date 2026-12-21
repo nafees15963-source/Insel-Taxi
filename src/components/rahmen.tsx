@@ -11,7 +11,7 @@ import { leistungen } from '@/config/leistungen';
 export function Marke({ onClick }: { onClick?: () => void }) {
   return (
     <Link className="marke" href="/" onClick={onClick}>
-      <Image src="/logo-zeichen.png" alt="" width={371} height={480} priority sizes="60px" />
+      <Image src="/logo-marke.png" alt="" width={372} height={480} priority sizes="60px" />
       <span className="marke__name">
         <strong>Insel Taxi</strong> Ratzeburg
       </span>
@@ -33,19 +33,29 @@ export function Kopfzeile() {
       <div className="container leiste__innen">
         <Marke onClick={zu} />
         <nav id="hauptmenue" className="menue" data-offen={offen} aria-label="Hauptmenü">
+          <Link href="/" aria-current={pfad === '/' ? 'page' : undefined} onClick={zu}>
+            Start
+          </Link>
           <div
             className="auswahl"
             data-offen={liste}
             onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setListe(false)}
           >
-            <button
-              type="button"
-              aria-expanded={liste}
-              aria-controls="leistungsliste"
+            <Link
+              href="/leistungen"
               data-aktiv={aufLeistung}
-              onClick={() => setListe(!liste)}
+              aria-current={pfad === '/leistungen' ? 'page' : undefined}
+              onClick={zu}
             >
               Leistungen
+            </Link>
+            <button
+              type="button"
+              aria-label="Alle sechs Leistungen zeigen"
+              aria-expanded={liste}
+              aria-controls="leistungsliste"
+              onClick={() => setListe(!liste)}
+            >
               <ChevronDown size={20} strokeWidth={1.75} aria-hidden />
             </button>
             <ul id="leistungsliste">
@@ -61,15 +71,6 @@ export function Kopfzeile() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/leistungen"
-                  aria-current={pfad === '/leistungen' ? 'page' : undefined}
-                  onClick={zu}
-                >
-                  <strong>Alle Leistungen</strong>
-                </Link>
-              </li>
             </ul>
           </div>
           {nav.map((punkt) => (
@@ -99,10 +100,11 @@ export function Kopfzeile() {
           aria-controls="hauptmenue"
           onClick={() => setOffen(!offen)}
         >
+          <span>Menü</span>
           {offen ? (
-            <X size={28} strokeWidth={1.75} aria-hidden />
+            <X size={22} strokeWidth={2} aria-hidden />
           ) : (
-            <Menu size={28} strokeWidth={1.75} aria-hidden />
+            <Menu size={22} strokeWidth={2} aria-hidden />
           )}
         </button>
       </div>
@@ -114,7 +116,7 @@ export function Kopfzeile() {
 export function Schnellkontakt() {
   return (
     <div className="schnell" role="group" aria-label="Schnellkontakt">
-      <a className="btn btn--weiss" href={`tel:${company.phone}`}>
+      <a className="btn btn--dunkel" href={`tel:${company.phone}`}>
         <Phone size={22} strokeWidth={1.75} aria-hidden />
         Anrufen
       </a>

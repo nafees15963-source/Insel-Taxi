@@ -1,6 +1,5 @@
 import { Buchen } from '@/components/buchen';
-import { AlleLeistungen } from '@/components/fahrten';
-import { Fahrzeuge } from '@/components/fahrzeuge';
+import { LeistungsListe } from '@/components/fahrten';
 import { SeitenKopf } from '@/components/hero';
 
 export const metadata = {
@@ -18,12 +17,11 @@ export default function Page() {
           Anfrage.
         </p>
       </SeitenKopf>
-      <section className="wissen">
+      <section className="fahrten" aria-label="Unsere Leistungen">
         <div className="container">
-          <AlleLeistungen />
+          <LeistungsListe lang />
         </div>
       </section>
-      <Fahrzeuge />
       <Buchen />
     </>
   );

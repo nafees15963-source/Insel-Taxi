@@ -15,7 +15,7 @@ export function Wegweiser() {
     <section className="weit" aria-labelledby="weit-titel" ref={ref}>
       <div className="container weit__raster">
         <div className="weit__text">
-          <h2 id="weit-titel">Einsteigen in Ratzeburg, aussteigen in München</h2>
+          <h2 id="weit-titel">Einsteigen in Ratzeburg, aussteigen in Frankfurt</h2>
           <p>
             Tippen Sie auf ein Ziel, wir tragen es für Sie ein. Den Preis für Fernfahrten
             vereinbaren wir vor der Abfahrt.

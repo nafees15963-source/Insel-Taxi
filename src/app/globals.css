@@ -1,6 +1,6 @@
-/* Hallmark · shape: one fixed city behind the whole site, every section a solid sheet above it · genre: playful · theme: custom · job: book · idea: "Ratzeburg lies under the whole site, one yellow road runs out of town" · vibe: "white model, deep lake, one signal yellow"
- * paper: oklch(0.99 0.002 230) · accent: oklch(0.841 0.172 85) · display: Golos Text · body: Golos Text · hero: Ratzeburg rendered as a white model from open elevation and building data, headline on the lake · nav: floating deep lake bar, services list, number and WhatsApp · footer: phone number at poster size on deep lake · imagery: renders from open data · signature: yellow German place signs on real routes out of town
- * axes: light/grotesk-heavy/chromatic-yellow · posture: committed, one accent, the brand's yellow, on a cool neutral ramp · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · shape: one light city model in the hero, then calm sections on white and pale grey · genre: modern-minimal · theme: custom · job: book · idea: "the logo's own colours: white, black, one signal yellow" · vibe: "light model, clear type, one yellow road"
+ * paper: #ffffff · accent: #fdbf05 · display: Golos Text · body: Golos Text · hero: Ratzeburg rendered as a light model from open elevation and building data · nav: white bar with services list, number and WhatsApp · footer: black with the phone number · imagery: renders from open data · signature: yellow German place signs on real routes out of town
+ * axes: light/grotesk-heavy/chromatic-yellow · posture: restrained, yellow only for the main action, the route and the current choice · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · waive 58: the form teaser in the hero and a text for each of the six services were asked for by the owner · waive 39b: the owner asked for two big buttons · answered 62: the services list opens by focus without scripting and is repeated in page and footer · answered F4: green belongs to the WhatsApp form only */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, section heads kept to one size so the pictures lead */
 :root {
@@ -12,47 +12,47 @@
   --space-lg: 24px;
   --space-xl: 40px;
   --space-2xl: 64px;
-  --space-3xl: 96px;
+  --space-3xl: 88px;
   --space-4xl: 144px;
+  --linie: color-mix(in oklab, var(--color-water) 14%, transparent);
   --text-sm: 0.9375rem;
   --text-md: 1.0625rem;
   --text-lg: 1.25rem;
   --text-xl: 1.625rem;
-  --text-section: clamp(2.125rem, 1.4rem + 3vw, 4rem);
-  --text-seite: clamp(2.5rem, 1.5rem + 4.4vw, 5.25rem);
+  --text-section: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  --text-seite: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-micro: 140ms;
   --dur-short: 220ms;
   --dur-long: 320ms;
-  --container: 1440px;
+  --container: 1240px;
   --gutter: 64px;
   --gap-columns: 40px;
-  --leiste: 104px;
+  --leiste: 84px;
   --color-land: #fdbf05;
   --color-land-hell: #ffd24a;
-  --color-water: #0c1f2b;
-  --color-water-2: #1d3a4b;
-  --color-see: #17384c;
-  --color-tiefe: #0c1f2b;
-  --schatten: 0 18px 44px -18px color-mix(in oklab, var(--color-tiefe) 65%, transparent);
-  --color-bronze: #a5b8c3;
+  --color-water: #15171a;
+  --color-water-2: #2b2e33;
+  --color-see: #e9ecee;
+  --color-tiefe: #15171a;
+  --schatten: 0 12px 32px -16px color-mix(in oklab, var(--color-tiefe) 32%, transparent);
+  --color-bronze: #a9adb2;
   --color-wa: #25d366;
   --color-wa-hell: #4be183;
-  --color-wa-kopf: #075e54;
-  --color-wa-grund: #dfe8ea;
+  --color-wa-grund: #eef0f1;
   --color-wa-ich: #d9fdd3;
-  --color-paper: oklch(0.985 0.006 240);
-  --color-paper-2: oklch(0.955 0.006 230);
+  --color-paper: #ffffff;
+  --color-paper-2: #f3f4f5;
   --color-ink: var(--color-water);
-  --color-ink-2: oklch(0.42 0.025 235);
-  --color-rule: oklch(0.87 0.01 230);
+  --color-ink-2: #555a60;
+  --color-rule: #dcdfe2;
   --color-fehler: oklch(0.5 0.19 27);
   --color-focus: var(--color-water);
   --font-display: 'Golos Text Variable', ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-display);
-  --radius-control: 16px;
-  --radius-card: 28px;
-  --radius-scheibe: 36px;
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-scheibe: 28px;
   --rand: 24px;
   --z-nav: 300;
   --z-sprung: 500;
@@ -67,7 +67,7 @@ body {
   overflow-x: clip;
 }
 html {
-  background: var(--color-see);
+  background: var(--color-paper);
   scroll-behavior: smooth;
   scroll-padding-top: var(--leiste);
   -webkit-text-size-adjust: 100%;
@@ -170,7 +170,7 @@ button {
 }
 .sprung {
   position: absolute;
-  top: calc(-1 * var(--space-3xl));
+  top: -160px;
   left: var(--space-md);
   z-index: var(--z-sprung);
   padding: var(--space-sm) var(--space-md);
@@ -187,12 +187,12 @@ button {
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  min-height: 64px;
-  padding: 0 28px;
+  min-height: 56px;
+  padding: 0 24px;
   border: 0;
   border-radius: var(--radius-control);
-  font-size: var(--text-lg);
-  font-weight: 700;
+  font-size: var(--text-md);
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
   text-align: center;
@@ -226,7 +226,7 @@ button {
 }
 @media (hover: hover) and (pointer: fine) {
   .btn--dunkel:hover {
-    background: var(--color-ink-2);
+    background: var(--color-water-2);
   }
 }
 .btn--rand {
@@ -236,17 +236,6 @@ button {
   .btn--rand:hover {
     background: var(--color-water);
     color: var(--color-paper);
-  }
-}
-.btn--weiss,
-.hero .btn--dunkel {
-  background: var(--color-paper);
-  color: var(--color-water);
-}
-@media (hover: hover) and (pointer: fine) {
-  .btn--weiss:hover,
-  .hero .btn--dunkel:hover {
-    background: var(--color-paper-2);
   }
 }
 .btn--whatsapp {
@@ -275,49 +264,41 @@ button {
   cursor: pointer;
 }
 
-/* Kopfzeile: ein schwebender Balken */
+/* Kopfzeile: weiß über die volle Breite */
 .leiste {
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
-  padding: var(--space-md) var(--rand) 0;
-  --color-focus: var(--color-land);
-  color: var(--color-paper);
-  pointer-events: none;
+  background: var(--color-paper);
+  border-bottom: 1px solid var(--linie);
 }
 .leiste__innen {
   display: flex;
   align-items: center;
   position: relative;
   gap: var(--space-lg);
-  border-radius: var(--radius-card);
-  background: var(--color-water);
-  box-shadow: var(--schatten);
-  max-width: calc(var(--container) - 2 * var(--rand));
-  height: calc(var(--leiste) - var(--space-md));
-  padding-inline: var(--space-lg) var(--space-md);
-  pointer-events: auto;
+  height: var(--leiste);
 }
 .marke {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   margin-right: auto;
   text-decoration: none;
   white-space: nowrap;
 }
 .marke img {
   width: auto;
-  height: 66px;
+  height: 54px;
 }
 .marke__name {
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   font-weight: 500;
   line-height: 1.15;
 }
 .marke strong {
   display: block;
-  font-size: 1.875rem;
+  font-size: 1.625rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -335,29 +316,35 @@ button {
   text-decoration: none;
   transition: color var(--dur-short) var(--ease-out);
 }
-.menue a:hover,
-.menue a[aria-current] {
-  color: var(--color-land);
+.menue > a:hover,
+.menue > a[aria-current],
+.auswahl > a:hover,
+.auswahl > a[data-aktiv='true'] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-land);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
 }
 .auswahl {
   position: relative;
+  display: flex;
+}
+.auswahl > a {
+  padding-right: 0;
 }
 .auswahl > button {
   display: flex;
   align-items: center;
-  gap: var(--space-2xs);
+  justify-content: center;
+  width: 44px;
   min-height: 48px;
-  padding: 0 var(--space-sm);
+  padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font-weight: 500;
   cursor: pointer;
   transition: color var(--dur-short) var(--ease-out);
-}
-.auswahl > button:hover,
-.auswahl > button[data-aktiv='true'] {
-  color: var(--color-land);
 }
 .auswahl > button svg {
   transition: transform var(--dur-short) var(--ease-out);
@@ -367,7 +354,7 @@ button {
 }
 .auswahl ul {
   position: absolute;
-  top: calc(100% + var(--space-xl));
+  top: calc(100% + var(--space-md));
   right: 0;
   display: grid;
   visibility: hidden;
@@ -394,9 +381,6 @@ button {
   opacity: 1;
   transform: none;
 }
-.auswahl li:last-child {
-  grid-column: 1 / -1;
-}
 .menue .auswahl li a {
   display: grid;
   align-content: center;
@@ -411,7 +395,7 @@ button {
 }
 @media (hover: hover) and (pointer: fine) {
   .menue .auswahl li a:hover {
-    background: var(--color-land);
+    background: var(--color-paper-2);
   }
 }
 .auswahl li strong {
@@ -427,7 +411,7 @@ button {
   align-items: center;
   gap: var(--space-xs);
   min-height: 48px;
-  font-size: 1.625rem;
+  font-size: 1.375rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -436,24 +420,25 @@ button {
 }
 @media (hover: hover) and (pointer: fine) {
   .leiste__nummer:hover {
-    color: var(--color-land);
+    color: var(--color-ink-2);
   }
 }
 .leiste__whatsapp .btn {
-  min-height: 56px;
-  padding-inline: var(--space-lg);
+  min-height: 48px;
+  padding-inline: 20px;
 }
 .leiste__schalter {
   display: none;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-right: calc(-1 * var(--space-sm));
-  padding: 0;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 48px;
+  padding: 0 var(--space-md);
   border: 0;
   border-radius: var(--radius-control);
-  background: none;
+  background: var(--color-paper-2);
   color: inherit;
+  font-size: var(--text-md);
+  font-weight: 600;
   cursor: pointer;
 }
 .schnell {
@@ -469,21 +454,17 @@ button {
   }
 }
 
-/* Startbild: die Stadt liegt fest hinter der ganzen Seite */
+/* Startbild: links der Text, dahinter die Stadt */
 .hero {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  min-height: clamp(640px, 100svh, 1080px);
-  margin-top: calc(-1 * var(--leiste));
-  padding-top: var(--leiste);
-  color: var(--color-paper);
+  min-height: clamp(560px, calc(100svh - var(--leiste)), 860px);
 }
 .stadt {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 100lvh;
+  position: absolute;
+  inset: 0;
   overflow: clip;
   background: var(--color-see);
   color: var(--color-water);
@@ -516,10 +497,10 @@ button {
   inset: 0;
   background: linear-gradient(
     90deg,
-    color-mix(in oklab, var(--color-tiefe) 72%, var(--color-see)),
-    transparent 62%
+    var(--color-paper) 12%,
+    color-mix(in oklab, var(--color-paper) 88%, transparent) 38%,
+    transparent 66%
   );
-  opacity: 0.82;
   pointer-events: none;
 }
 /* Der Textblock darf den Pause-Knopf der Stadt dahinter nicht verdecken */
@@ -532,28 +513,25 @@ button {
   pointer-events: auto;
 }
 .hero__text {
-  --color-focus: var(--color-land);
   grid-template-columns: minmax(0, 1fr);
   position: relative;
   z-index: 1;
   display: grid;
   justify-items: start;
   gap: var(--space-lg);
-  /* gleiche Kante wie der Inhalt der Blätter */
-  padding-inline: calc(var(--gutter) + var(--rand)) var(--gutter);
   padding-block: var(--space-xl) var(--space-2xl);
 }
 .hero h1 {
   max-width: 11ch;
-  font-size: clamp(3.25rem, 1.1rem + 5.6vw, 7rem);
+  font-size: clamp(2.75rem, 1.4rem + 3.4vw, 4.5rem);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  line-height: 1;
+  letter-spacing: -0.035em;
   hyphens: auto;
 }
 .hero__text > p {
   max-width: 34ch;
-  font-size: clamp(1.25rem, 1rem + 0.7vw, 1.625rem);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
   line-height: 1.4;
 }
 .hero .knoepfe {
@@ -582,7 +560,7 @@ button {
 }
 .hinweis strong {
   display: block;
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   font-weight: 700;
 }
 .hinweis > svg {
@@ -592,18 +570,18 @@ button {
   display: grid;
   flex: none;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-control);
   background: var(--color-wa);
   color: var(--color-water);
 }
 .hero--seite {
-  min-height: clamp(480px, 74svh, 760px);
+  min-height: clamp(360px, 46svh, 460px);
 }
 .hero--seite h1 {
   max-width: 14ch;
-  font-size: clamp(2.75rem, 1.2rem + 4.2vw, 5.5rem);
+  font-size: clamp(2.25rem, 1.4rem + 2.2vw, 3.25rem);
 }
 .hero--seite .hero__text > p {
   max-width: 46ch;
@@ -720,7 +698,7 @@ button {
   transform: translate(48px, -50%);
 }
 
-/* Jeder Abschnitt ist ein Blatt über der Stadt */
+/* Abschnitte wechseln zwischen Weiß und Hellgrau */
 .buchen,
 .fahrten,
 .tarif,
@@ -732,22 +710,13 @@ button {
 .fuss {
   position: relative;
   z-index: 1;
-  width: calc(100% - 2 * var(--rand));
-  max-width: var(--container);
-  margin: 0 auto var(--rand);
-  overflow: clip;
-  border-radius: var(--radius-scheibe);
   background: var(--color-paper);
-  box-shadow: var(--schatten);
-}
-.leiste + main > .seite > .buchen--seite {
-  margin-top: var(--rand);
 }
 
 /* Anfragen: das Formular ist ein Chat */
 .buchen {
   padding-block: var(--space-3xl);
-  background: var(--color-land);
+  background: var(--color-paper-2);
 }
 .buchen--seite {
   padding-top: var(--space-2xl);
@@ -766,7 +735,7 @@ button {
 }
 .buchen h1,
 .buchen h2 {
-  font-size: clamp(2.125rem, 1.4rem + 2.2vw, 3.375rem);
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.625rem);
 }
 .ohne-js {
   font-size: var(--text-lg);
@@ -774,7 +743,7 @@ button {
 .chat {
   display: flex;
   flex-direction: column;
-  min-height: 560px;
+  min-height: 480px;
   overflow: clip;
   border-radius: var(--radius-card);
   background: var(--color-wa-grund);
@@ -786,8 +755,8 @@ button {
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-md) var(--space-lg);
-  background: var(--color-wa-kopf);
-  color: var(--color-paper);
+  border-bottom: 1px solid var(--linie);
+  background: var(--color-paper);
 }
 .chat__kopf p {
   display: grid;
@@ -796,7 +765,7 @@ button {
   line-height: 1.35;
 }
 .chat__kopf strong {
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   font-weight: 700;
 }
 .chat__bild {
@@ -806,7 +775,7 @@ button {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--color-water);
+  background: var(--color-paper-2);
 }
 .chat__bild img {
   width: auto;
@@ -902,8 +871,8 @@ button.blase {
 }
 .chat__knoepfe .btn {
   flex: 1 0 100%;
-  min-height: 68px;
-  font-size: 1.375rem;
+  min-height: 56px;
+  font-size: var(--text-lg);
 }
 .chat__status:empty {
   display: none;
@@ -925,7 +894,7 @@ button.blase {
   display: grid;
   margin: var(--space-xl) 0 0;
   padding: 0;
-  border-bottom: 2px solid var(--color-water);
+  border-bottom: 1px solid var(--linie);
   list-style: none;
 }
 .weitere a {
@@ -933,10 +902,10 @@ button.blase {
   grid-template-columns: minmax(0, 6fr) minmax(0, 6fr) auto;
   align-items: center;
   gap: var(--space-xs) var(--space-xl);
-  padding: var(--space-lg) var(--space-md) var(--space-lg) 0;
-  border-top: 2px solid var(--color-water);
+  padding: var(--space-md) var(--space-md) var(--space-md) 0;
+  border-top: 1px solid var(--linie);
   color: var(--color-ink-2);
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   line-height: 1.4;
   text-decoration: none;
   transition: background-color var(--dur-short) ease;
@@ -945,26 +914,26 @@ button.blase {
   color: var(--color-water);
 }
 @media (hover: hover) and (pointer: fine) {
-  .weitere a:hover {
-    background: var(--color-land);
-    color: var(--color-water);
+  .weitere a:hover strong {
+    text-decoration: underline;
+    text-decoration-color: var(--color-land);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
   }
 }
 .weitere strong {
   justify-self: start;
-  font-size: clamp(1.75rem, 0.6rem + 2.4vw, 3rem);
+  font-size: clamp(1.1875rem, 0.9rem + 0.9vw, 1.75rem);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   color: var(--color-ink);
 }
 
-/* Fernfahrten: ein gelber Wegweiser */
+/* Fernfahrten: Ziele als Liste, das gewählte ist gelb */
 .weit {
   padding-block: var(--space-3xl);
-  --color-focus: var(--color-land);
-  background: var(--color-see);
-  color: var(--color-paper);
+  background: var(--color-paper-2);
 }
 .weit__raster {
   display: grid;
@@ -996,13 +965,10 @@ button.blase {
 .wegweiser {
   display: grid;
   margin: var(--space-md) 0 0;
-  padding: var(--space-lg);
+  padding: var(--space-xs);
   border-radius: var(--radius-card);
-  background: var(--color-land);
-  box-shadow:
-    inset 0 0 0 6px var(--color-land),
-    inset 0 0 0 10px var(--color-water);
-  color: var(--color-water);
+  background: var(--color-paper);
+  box-shadow: var(--schatten);
   list-style: none;
 }
 .wegweiser a {
@@ -1014,7 +980,7 @@ button.blase {
   min-height: 60px;
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius-control);
-  font-size: clamp(1.375rem, 1rem + 1.1vw, 2rem);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.025em;
@@ -1032,14 +998,13 @@ button.blase {
 }
 .wegweiser a:hover,
 .wegweiser a[data-aktiv='true'] {
-  background: var(--color-water);
-  color: var(--color-land);
+  background: var(--color-land);
+  color: var(--color-water);
 }
 
 /* Tarif */
 .tarif {
   padding-block: var(--space-3xl);
-  background: var(--color-paper);
 }
 .tarif__raster {
   display: grid;
@@ -1075,17 +1040,17 @@ button.blase {
   width: 32%;
 }
 .tarif tbody td {
-  font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem);
+  font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
 .tarif tbody tr {
-  border-top: 2px solid var(--color-water);
+  border-top: 1px solid var(--linie);
 }
 .tarif tfoot td {
   padding-top: var(--space-md);
-  border-top: 2px solid var(--color-water);
+  border-top: 1px solid var(--linie);
   color: var(--color-ink-2);
   font-size: var(--text-sm);
 }
@@ -1093,7 +1058,6 @@ button.blase {
 /* Fahrzeuge */
 .fahrzeuge {
   padding-block: var(--space-3xl);
-  background: var(--color-paper);
 }
 .fahrzeuge__satz {
   margin-top: var(--space-md);
@@ -1113,7 +1077,7 @@ button.blase {
 }
 .autos h3 {
   margin-top: var(--space-md);
-  font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+  font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.75rem);
 }
 .autos p {
   margin-top: var(--space-xs);
@@ -1140,7 +1104,7 @@ button.blase {
   display: block;
   margin-block: var(--space-sm) var(--space-2xl);
   color: var(--color-land);
-  font-size: clamp(2.5rem, 11.4vw, 11.25rem);
+  font-size: clamp(2rem, 1.4rem + 3vw, 4.5rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.035em;
@@ -1259,8 +1223,8 @@ button.blase {
   gap: var(--space-sm);
 }
 .kontakt__nummer {
-  color: var(--color-land);
-  font-size: clamp(2.25rem, 1rem + 5.2vw, 6rem);
+  color: var(--color-water);
+  font-size: clamp(2.25rem, 1.4rem + 3vw, 4.5rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -1342,11 +1306,6 @@ button.blase {
     transform: translateY(var(--hub));
   }
 }
-@keyframes auflegen {
-  from {
-    transform: translateY(80px) scale(0.93);
-  }
-}
 @keyframes schieben {
   from {
     opacity: 0;
@@ -1397,14 +1356,7 @@ button.blase {
   .seite {
     animation: erscheinen 240ms var(--ease-out);
   }
-  /* Beim Scrollen legt sich jeder Abschnitt als ein Blatt über die Stadt */
   @supports (animation-timeline: view()) {
-    main section:is(.buchen, .fahrten, .tarif, .fahrzeuge, .weit, .wissen, .kontakt, .recht),
-    .fuss {
-      animation: auflegen linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 420px;
-    }
     .autos img {
       animation: rollen linear both;
       animation-timeline: view();
@@ -1433,7 +1385,7 @@ button.blase {
     gap: var(--space-lg);
   }
   .leiste__nummer {
-    font-size: 1.375rem;
+    font-size: 1.25rem;
   }
 }
 @media (max-width: 1100px) {
@@ -1445,16 +1397,16 @@ button.blase {
     left: calc((100cqw - var(--b)) * 0.62);
   }
   .leiste__schalter {
-    display: grid;
+    display: flex;
   }
   .menue {
     position: absolute;
-    inset: calc(100% + var(--space-xs)) 0 auto;
+    inset: 100% 0 auto;
     display: none;
     flex-direction: column;
     gap: 0;
-    padding: var(--space-xs) var(--gutter) var(--space-xl);
-    border-radius: var(--radius-card);
+    padding: var(--space-xs) var(--space-lg);
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
     background: var(--color-paper);
     color: var(--color-water);
     box-shadow: var(--schatten);
@@ -1462,35 +1414,54 @@ button.blase {
   .menue[data-offen='true'] {
     display: flex;
   }
-  .menue a {
-    min-height: 64px;
-    padding: 0;
-    font-size: var(--text-xl);
-    font-weight: 700;
-  }
-  /* Am Handy stehen alle Leistungen offen im Menü */
   .menue {
     max-height: calc(100svh - var(--leiste) - var(--schnell, 0px) - var(--space-lg));
     overflow-y: auto;
   }
-  .auswahl > button {
-    display: none;
+  .menue > a,
+  .auswahl > a {
+    flex: 1 0 auto;
+    min-height: 56px;
+    padding: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
   }
-  .auswahl ul,
-  .auswahl[data-offen='true'] ul {
+  .menue > * + * {
+    border-top: 1px solid var(--linie);
+  }
+  /* Der Pfeil klappt die sechs Seiten direkt unter "Leistungen" auf */
+  .auswahl {
+    flex-wrap: wrap;
+  }
+  .auswahl > button {
+    width: 56px;
+    min-height: 56px;
+    margin-right: calc(-1 * var(--space-md));
+  }
+  .auswahl ul {
     position: static;
-    visibility: visible;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: none;
+    flex: 1 0 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     padding: 0 0 var(--space-sm);
     background: none;
     box-shadow: none;
-    opacity: 1;
     transform: none;
   }
+  .auswahl[data-offen='true'] ul {
+    display: grid;
+  }
   .menue .auswahl li a {
-    min-height: 56px;
-    padding: var(--space-2xs) 0;
+    min-height: 44px;
+    padding: 0 0 0 var(--space-md);
     font-size: var(--text-md);
+  }
+  .auswahl li strong {
+    font-weight: 500;
+  }
+  .auswahl li span {
+    display: none;
   }
   .buchen__raster,
   .weit__raster,
@@ -1507,9 +1478,9 @@ button.blase {
   }
   .stadt::after {
     background: linear-gradient(
-      var(--color-see) 34%,
-      color-mix(in oklab, var(--color-see) 60%, transparent) 46%,
-      transparent 60%
+      var(--color-paper) 40%,
+      color-mix(in oklab, var(--color-paper) 60%, transparent) 50%,
+      transparent 62%
     );
     opacity: 1;
   }
@@ -1525,14 +1496,18 @@ button.blase {
     --gutter: 20px;
     --rand: 8px;
     --radius-scheibe: 28px;
-    --leiste: 80px;
-    --schnell: calc(88px + env(safe-area-inset-bottom));
-    --space-2xl: 48px;
-    --space-3xl: 72px;
-    --space-4xl: 88px;
+    --leiste: 68px;
+    --schnell: calc(65px + env(safe-area-inset-bottom));
+    --space-xl: 24px;
+    --space-2xl: 32px;
+    --space-3xl: 48px;
+    --space-4xl: 64px;
+    --text-md: 1rem;
+    --text-lg: 1.0625rem;
+    --text-xl: 1.25rem;
   }
   .fuss {
-    margin-bottom: calc(var(--schnell) + var(--space-xs));
+    padding-bottom: calc(var(--schnell) + var(--space-lg));
   }
   html {
     scroll-padding-bottom: var(--schnell);
@@ -1540,21 +1515,14 @@ button.blase {
   .marke {
     gap: var(--space-sm);
   }
-  .leiste {
-    padding-top: var(--space-xs);
-  }
-  .leiste__innen {
-    height: calc(var(--leiste) - var(--space-xs));
-    padding-inline: var(--space-xs) var(--space-lg);
-  }
   .marke img {
-    height: 54px;
+    height: 46px;
   }
   .marke strong {
-    font-size: 1.625rem;
+    font-size: 1.375rem;
   }
   .marke__name {
-    font-size: var(--text-md);
+    font-size: 0.9375rem;
   }
   .leiste__nummer,
   .leiste__whatsapp {
@@ -1562,33 +1530,47 @@ button.blase {
   }
   .schnell {
     position: fixed;
-    inset: auto var(--space-xs) calc(var(--space-xs) + env(safe-area-inset-bottom));
+    inset: auto 0 0;
     z-index: var(--z-nav);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-xs);
-    padding: var(--space-xs);
-    border-radius: 24px;
-    background: var(--color-water);
-    box-shadow: var(--schatten);
+    padding: var(--space-xs) var(--gutter) calc(var(--space-xs) + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--linie);
+    background: var(--color-paper);
   }
   .schnell .btn {
-    min-height: 56px;
+    min-height: 48px;
     padding-inline: var(--space-xs);
   }
   .hero {
     align-items: start;
-    min-height: max(880px, 100svh);
+    min-height: 0;
   }
   .hero--seite {
-    min-height: max(480px, 66svh);
+    min-height: 0;
+  }
+  /* Die Insel liegt frei unter dem Text, nichts verdeckt sie */
+  .stadt {
+    position: relative;
+    inset: auto;
+    order: 2;
+    height: min(108vw, 520px);
+  }
+  .hero--seite .stadt {
+    height: min(52vw, 260px);
   }
   .stadt__bild {
-    --b: max(108cqw, 52cqh);
-    top: 5cqh;
-    left: calc((100cqw - var(--b)) * 0.5);
+    --b: 138cqw;
+    top: 0;
+    left: -10cqw;
     aspect-ratio: 430 / 880;
-    translate: none;
+    translate: 0 -49.5%;
+  }
+  .hero--seite .stadt__bild {
+    --b: 118cqw;
+    left: -3cqw;
+    translate: 0 -62%;
   }
   .stadt__breit {
     display: none;
@@ -1597,27 +1579,20 @@ button.blase {
     display: block;
   }
   .stadt::after {
-    background: linear-gradient(
-      var(--color-water),
-      var(--color-see) 34%,
-      color-mix(in oklab, var(--color-see) 82%, transparent) 50%,
-      color-mix(in oklab, var(--color-see) 30%, transparent) 62%,
-      transparent 72%
-    );
-    opacity: 1;
+    background: linear-gradient(var(--color-paper), transparent 16%);
   }
   .schild--markt {
     top: 69%;
     left: 55%;
   }
   .stadt .schild--ost {
-    top: 73%;
-    left: 89%;
+    top: 75.5%;
+    left: 78%;
     transform: translate(-100%, 0);
   }
   .stadt .schild--west {
-    top: 74%;
-    left: 12%;
+    top: 75.5%;
+    left: 9%;
     transform: none;
   }
   .hero__text {
@@ -1625,16 +1600,21 @@ button.blase {
     padding-inline: var(--gutter);
     padding-top: var(--space-lg);
   }
+  /* Die Leiste unten hat den Anruf-Knopf schon */
+  .buchen__text .btn {
+    display: none;
+  }
   .hero .knoepfe {
     margin-top: var(--space-xs);
   }
   .hero h1 {
-    font-size: clamp(2.75rem, 15.5vw, 4.5rem);
+    font-size: clamp(2.25rem, 11.2vw, 3.25rem);
   }
   .hero--seite h1 {
-    font-size: clamp(2rem, 10.6vw, 3.5rem);
+    font-size: clamp(1.75rem, 8.6vw, 2.5rem);
   }
   .btn {
+    min-height: 54px;
     max-width: 100%;
     white-space: normal;
     text-align: center;
@@ -1644,6 +1624,10 @@ button.blase {
   }
   .hero .btn {
     padding-inline: var(--space-sm);
+  }
+  .hinweis__zeichen {
+    width: 44px;
+    height: 44px;
   }
   .hinweis strong {
     font-size: var(--text-md);
@@ -1663,7 +1647,7 @@ button.blase {
   .stadt .pause {
     right: auto;
     left: var(--gutter);
-    bottom: calc(96px + env(safe-area-inset-bottom));
+    bottom: var(--space-md);
   }
   .weit__relief .pause {
     right: auto;
@@ -1706,21 +1690,36 @@ button.blase {
     margin-inline: calc(var(--space-sm) - var(--gutter));
     padding: var(--space-md) var(--space-sm);
   }
-  .wegweiser a {
-    min-height: 60px;
+  .chat__knoepfe .btn {
+    min-height: 56px;
+    font-size: 1.125rem;
   }
-  .autos,
+  .wegweiser a {
+    min-height: 46px;
+  }
+  .autos {
+    gap: var(--space-md);
+  }
+  .autos p {
+    font-size: var(--text-sm);
+  }
   .kontakt__raster,
   .wissen__teil {
     grid-template-columns: minmax(0, 1fr);
   }
   .weitere a {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding-right: var(--space-2xs);
+    gap: var(--space-2xs) var(--space-md);
+    padding-block: 14px;
+    padding-right: 0;
+  }
+  .weitere a > svg {
+    grid-row: 1 / 3;
+    grid-column: 2;
   }
   .weitere a > span {
     grid-row: 2;
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
   }
   .fuss__raster {
     grid-template-columns: repeat(2, minmax(0, 1fr));

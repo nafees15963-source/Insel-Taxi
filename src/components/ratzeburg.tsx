@@ -4,9 +4,8 @@ import { useWechsel } from '@/components/wechsel';
 import { ausfahrten, strecken } from '@/config/strecken';
 
 const fahrten = [
-  { ziel: strecken.muenchen, seite: 'ost' },
-  { ziel: strecken.koeln, seite: 'west' },
   { ziel: strecken.berlin, seite: 'ost' },
+  { ziel: strecken.koeln, seite: 'west' },
   { ziel: strecken.hamburg, seite: 'west' },
 ] as const;
 
@@ -34,7 +33,7 @@ function RatzeburgBild() {
   );
 }
 
-/** Die Stadt ohne Fahrt, fest hinter den Unterseiten. */
+/** Die Stadt ohne Fahrt, im Kopf der Unterseiten. */
 export function StadtHinten() {
   return (
     <div className="stadt">

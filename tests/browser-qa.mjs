@@ -173,16 +173,16 @@ const aufgaben = [
       const { seite, zu } = await oeffne('/');
       await seite
         .locator('.wegweiser')
-        .getByRole('link', { name: /München/ })
+        .getByRole('link', { name: /Frankfurt/ })
         .click();
-      await seite.waitForURL(/fahrt-anfragen\?ziel=M/);
+      await seite.waitForURL(/fahrt-anfragen\?ziel=Frankfurt/);
       const chat = seite.locator('.chat');
       await chat.getByLabel('Ihr Name').fill('Test');
       await seite.keyboard.press('Enter');
       await chat.getByLabel('Abholort').fill('Markt 1');
       await seite.keyboard.press('Enter');
       await seite.waitForTimeout(100);
-      assert.equal(await chat.getByLabel('Ziel').inputValue(), 'München');
+      assert.equal(await chat.getByLabel('Ziel').inputValue(), 'Frankfurt');
       await zu();
     }),
   () =>
@@ -221,7 +221,7 @@ const aufgaben = [
     pruefe('Animation: wechselt, hält an, steht bei reduzierter Bewegung', async () => {
       const a = await oeffne('/');
       const ziel = a.seite.locator('.stadt .schild--ziel strong');
-      assert.equal(await ziel.textContent(), 'München');
+      assert.equal(await ziel.textContent(), 'Berlin');
       await a.seite.waitForTimeout(6500);
       assert.equal(await ziel.textContent(), 'Köln');
       await a.seite.locator('.stadt').getByRole('button', { name: 'Animation anhalten' }).click();
@@ -230,7 +230,7 @@ const aufgaben = [
       await a.zu();
       const b = await oeffne('/', { reducedMotion: 'reduce' });
       await b.seite.waitForTimeout(6500);
-      assert.equal(await b.seite.locator('.stadt .schild--ziel strong').textContent(), 'München');
+      assert.equal(await b.seite.locator('.stadt .schild--ziel strong').textContent(), 'Berlin');
       await b.zu();
     }),
   () =>

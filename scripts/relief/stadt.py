@@ -53,12 +53,12 @@ idx=np.arange(n*n).reshape(n,n); a,b,c,d=idx[:-1,:-1].ravel(),idx[:-1,1:].ravel(
 # Farben: Wiese, Feld, Wald, Ufer
 def lerp(a,b,t): return np.asarray(a)+(np.asarray(b)-np.asarray(a))*t[...,None]
 gross=nd.gaussian_filter(rng.random((n,n)),260./S); gross=(gross-gross.min())/(gross.max()-gross.min())
-G1=lerp([.36,.41,.44],[.44,.48,.50],np.clip((gross-.3)/.4,0,1))
-G1=lerp(G1,lerp([.15,.20,.23],[.25,.31,.34],noise),np.clip(f*1.4,0,1))
-G1=lerp(G1,[.50,.54,.56],np.exp(-dist/9)*.75)
+G1=lerp([.60,.62,.63],[.68,.695,.70],np.clip((gross-.3)/.4,0,1))
+G1=lerp(G1,lerp([.40,.43,.44],[.52,.55,.555],noise),np.clip(f*1.4,0,1))
+G1=lerp(G1,[.74,.75,.755],np.exp(-dist/9)*.75)
 add(np.stack([XX.ravel(),YY.ravel(),Z.ravel()],1),np.concatenate([np.c_[a,c,b],np.c_[b,c,d]]),vmat(.8),True,G1.reshape(-1,3))
 st=max(1,int(14/S)); wx,wy=XX[::st,::st],YY[::st,::st]; wn=wx.shape[0]; tief=nd.distance_transform_edt(M>.5)*S; tief=nd.gaussian_filter(tief,2)[::st,::st]
-wc=lerp([.035,.115,.155],[.006,.028,.046],np.clip(tief/75,0,1)**.6); wi=np.arange(wn*wn).reshape(wn,wn); a,b,c,d=wi[:-1,:-1].ravel(),wi[:-1,1:].ravel(),wi[1:,:-1].ravel(),wi[1:,1:].ravel()
+wc=lerp([.57,.64,.68],[.42,.51,.56],np.clip(tief/75,0,1)**.6); wi=np.arange(wn*wn).reshape(wn,wn); a,b,c,d=wi[:-1,:-1].ravel(),wi[:-1,1:].ravel(),wi[1:,:-1].ravel(),wi[1:,1:].ravel()
 add(np.stack([wx.ravel(),wy.ravel(),0*wx.ravel()],1),np.concatenate([np.c_[a,c,b],np.c_[b,c,d]]),vmat(.5,.12),False,wc.reshape(-1,3))
 def solids(items,b):
     Vs=[];Fs=[];o=0
@@ -91,7 +91,7 @@ for p,z0,z1 in B:
         V6=np.array([*[(x,y,zt) for x,y in o4],(*m0,zt+rise),(*m1,zt+rise)]); F6=np.array([[0,1,5],[0,5,4],[2,3,4],[2,4,5],[3,0,4],[1,2,5]])+ro[k]
         RV[k].append(V6); RF[k].append(F6); ro[k]+=6
     else: flach.append((p,z0,z1))
-solids(wand,mat([.86,.87,.87],.7)); solids(flach,mat([.80,.78,.74],.7))
+solids(wand,mat([.86,.87,.87],.7)); solids(flach,mat([.80,.80,.79],.7))
 for k in range(4):
     if RV[k]: add(np.concatenate(RV[k]),np.concatenate(RF[k]),mat(dach[k],.6),False)
 # Strassen folgen dem Gelaende

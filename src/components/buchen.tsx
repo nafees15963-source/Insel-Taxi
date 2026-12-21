@@ -1,5 +1,4 @@
 import { Formular } from '@/components/formular';
-import { StadtHinten } from '@/components/ratzeburg';
 import { AnrufKnopf } from '@/components/ui';
 import { company } from '@/config/company';
 import { emailLink, whatsappLink } from '@/lib/booking';
@@ -20,7 +19,6 @@ export function Buchen({
   const Titel = ebene === 1 ? 'h1' : 'h2';
   return (
     <>
-      {ebene === 1 && <StadtHinten />}
       <section className={ebene === 1 ? 'buchen buchen--seite' : 'buchen'} id="buchen">
         <div className="container buchen__raster">
           <div className="buchen__text">
