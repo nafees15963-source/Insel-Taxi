@@ -1,40 +1,5 @@
 # Prüfbericht
 
-
-## Heller Neuaufbau vom 14. November 2026
-
-Der zuvor veröffentlichte dunkle Entwurf wurde ersetzt. Warme helle Flächen, dunkle Schrift, Taxi-Gelb und grüne WhatsApp-Akzente bilden die neue Gestaltung. Die lokal eingebundenen SVG-Fahrzeuge sind Illustrationen, keine Fotos des tatsächlichen Fuhrparks.
-
-- Anfrageformular weiterhin unmittelbar im Einstieg, mit sichtbarem WhatsApp-Kopf. Auf Mobilgeräten folgt es direkt dem Einleitungstext; alle Felder bleiben ohne zusätzlichen Öffnungsschritt erreichbar.
-- Leistungsliste, Fahrzeugdarstellung, Fahrzielübersicht, Ablauf und Kontaktbereich neu gegliedert. Original-Logo und Unternehmensdaten unverändert.
-- Kompaktes Startseitenformular mit kürzeren Abständen und zweizeiligem optionalem Notizfeld, weiterhin vollständigen Nachrichten und Fehlerhinweisen. Feste Kontaktbuttons öffnen leere WhatsApp-/E-Mail-Nachrichten.
-- Produktionsbuild, ESLint, Formatprüfung und 15 Fachtests bestanden. Sechs Leistungsseiten bei drei Breiten und sechs Nachrichtenabläufe bestanden. Formular-Einstieg bei fünf Breiten geprüft.
-- Bei der ersten Browsermatrix zeigte der gelbe Kontaktbereich zwei zu helle Texte. Die Textfarben wurden korrigiert; die anschließende Startseiten-Kontrastprüfung meldet keine Befunde. Die abschließende Gesamtprüfung mit 78 Seiten-/Breitenkombinationen und acht Abläufen ist bestanden: keine automatisierten axe-core-Befunde, Überläufe, Laufzeitfehler oder unerwarteten externen Anfragen. Bericht: `reports/mobile-redesign-browser.json`.
-- Dekorative Bewegung dauert 1,1 Sekunden und wird bei `prefers-reduced-motion` abgeschaltet. Keine zusätzlichen externen Bilder, Schriften oder Skripte.
-- Grenzen: Chromium-Simulation, keine Prüfung auf einem physischen iPhone. Keine echten Nachrichten gesendet; keine neue Lighthouse-Messung und keine manuelle Vercel-Veröffentlichung.
-
-Die folgenden Abschnitte sind historische Prüfungen früherer Entwürfe.
-
-
-## Ergänzungen vom 14. November 2026
-
-- Anfrage-Button in Desktop-Header und Mobilmenü führt auf der Startseite unmittelbar zum vorhandenen WhatsApp-Formular. Auf Unterseiten bleibt die allgemeine Anfrageseite erreichbar.
-- Die dekorative Fahrtwege-Animation endet nach vier Sekunden und bleibt bei reduzierter Bewegung abgeschaltet.
-- Produktionsbuild und ESLint erneut bestanden. Kontakt-Einstieg bei fünf Bildschirmbreiten erneut geprüft; zusätzlich Desktop- und Mobilnavigation bei den vier Breiten mit sichtbarem Anfrage-Button.
-
-
-## Redesign vom 13. November 2026
-
-- Dunkelblauer Einstieg mit gelber Typografie und eigener schematischer Fahrtwege-Grafik. Das WhatsApp-Formular bleibt im Einstieg sichtbar; am Desktop daneben, auf Mobilgeräten direkt unter dem Einleitungstext.
-- UX-Referenzen umgesetzt: große Klickflächen, klarer primärer Kontaktweg, konsistente Icons, sichtbare Fokus-/Hover-/Druckzustände, abgestimmte Rundungen und Abstände. Sechs Leistungsseiten direkt von der Startseite erreichbar. Fuhrpark, Leistungskarten, Ablauf und FAQ neu gestaltet.
-- `npm run build`, `npm run lint`, `npm run format:check`: bestanden. `npm test`: 15 Tests bestanden.
-- Browserprüfung: 78 Seiten-/Breitenkombinationen und acht Abläufe bestanden; keine automatisierten axe-core-Befunde, horizontalen Überläufe, Laufzeitfehler oder unerwarteten externen Anfragen. Ergänzend sechs Leistungsseiten bei drei Breiten und sechs Nachrichtenabläufe bestanden.
-- Nach abschließender Vereinfachung des Einstiegs erneut gebaut und den Kontakt-Einstieg geprüft: WhatsApp-Kennzeichnung ohne Scrollen sichtbar, Formular-Sprung und Fokus bei fünf Breiten; Direktkontakte weiterhin ohne vorgegebenen Text. Die Formulare senden keine Nachrichten automatisch.
-- Desktop- und Mobilvorschauen zeigen den neuen Einstiegsbereich. Die separate ZIP-Kopie wurde entfernt; aktueller Download über GitHub → Code → Download ZIP im Branch `main2`.
-- Original-Logo unverändert. Rechtstexte und Kontaktdaten unverändert. Kein Test auf physischem iPhone/Safari und keine neue Lighthouse-Messung. Keine Veröffentlichung auf Vercel durch diese Prüfung.
-
-Die folgenden Abschnitte dokumentieren frühere Stände; aktuelle maschinenlesbare Browserberichte stehen unter `docs/reports/`.
-
 ## Aktualisierung vom 1. November 2026
 
 - Produktionsbuild und TypeScript erfolgreich; ESLint ohne Fehler/Warnungen; Formatierung geprüft.

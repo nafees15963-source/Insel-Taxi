@@ -1,10 +1,9 @@
 import Link from 'next/link';
-import { ArrowDown, Phone, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, HeartPulse, Plane, Phone } from 'lucide-react';
 import { company } from '@/config/company';
 import { EmailButton, CallButton, Eyebrow, TextLink, ContactStrip } from '@/components/ui';
 import { RideForm } from '@/components/ride-form';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
-import { JourneyScene } from '@/components/ride-visual';
 import { Benefits, FAQ, Fleet, Services } from '@/components/sections';
 
 export const metadata = { alternates: { canonical: '/' } };
@@ -12,16 +11,68 @@ export const metadata = { alternates: { canonical: '/' } };
 export default function Home() {
   return (
     <>
-      <section className="hero daylight-hero" aria-labelledby="hero-title">
+      <section className="hero" aria-labelledby="hero-title">
+        <svg
+          className="hero-waves"
+          viewBox="0 0 1440 500"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient
+              id="gold-wave"
+              x1="0"
+              y1="500"
+              x2="1100"
+              y2="100"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stopColor="#e3a913" stopOpacity=".35" />
+              <stop offset=".4" stopColor="#ffc000" stopOpacity=".9" />
+              <stop offset="1" stopColor="#eeb81d" stopOpacity=".55" />
+            </linearGradient>
+            <linearGradient
+              id="gold-thread"
+              x1="0"
+              y1="400"
+              x2="1440"
+              y2="50"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stopColor="#e2ae22" stopOpacity=".1" />
+              <stop offset=".55" stopColor="#e6b426" stopOpacity=".7" />
+              <stop offset="1" stopColor="#ffdc61" stopOpacity=".1" />
+            </linearGradient>
+          </defs>
+          <path
+            className="wave-main"
+            d="M-80 420C270 620 480 480 740 295S1180 60 1510 210"
+            stroke="url(#gold-wave)"
+            strokeWidth="92"
+          />
+          <path
+            className="wave-fine"
+            d="M-60 360C260 580 510 470 760 280S1180 40 1520 160"
+            stroke="url(#gold-thread)"
+            strokeWidth="2"
+          />
+          <path
+            className="wave-fine"
+            d="M-80 395C270 605 480 480 740 295S1180 60 1510 210"
+            stroke="url(#gold-thread)"
+            strokeWidth="1"
+          />
+        </svg>
         <div className="container hero-grid">
           <div className="hero-copy">
-            <Eyebrow>Ihr Taxi in Ratzeburg & darüber hinaus</Eyebrow>
+            <Eyebrow>Insel Taxi · Ratzeburg</Eyebrow>
             <h1 id="hero-title" className="hero-title">
               <span>Ihr Ziel.</span> <span className="hero-title-accent">Unser Weg.</span>
             </h1>
             <p className="hero-description">
-              Zum Termin. Zum Flughafen. Nach Hause. Wir bringen Sie hin – mit persönlicher
-              Absprache und einem direkten Draht zu uns.
+              Ihre Fahrt beginnt mit einer Nachricht. Tragen Sie unten Ihre Fahrtdaten ein und
+              fragen Sie direkt per WhatsApp an.
             </p>
             <div className="hero-actions">
               <a className="button button-whatsapp" href="#whatsapp-formular">
@@ -32,7 +83,31 @@ export default function Home() {
               <CallButton>Anrufen</CallButton>
               <EmailButton className="button-text">Lieber per E-Mail</EmailButton>
             </div>
-            <JourneyScene />
+            <a className="request-guide" href="#whatsapp-formular">
+              <span className="request-guide-icon">
+                <WhatsAppIcon size={24} />
+              </span>
+              <span>
+                <strong>Ausfüllen. In WhatsApp senden.</strong>
+                <small>Wir antworten Ihnen persönlich.</small>
+              </span>
+              <ArrowDown size={20} aria-hidden="true" />
+            </a>
+            <div className="hero-phone-block">
+              <span>Direkt mit uns sprechen · rund um die Uhr</span>
+              <a className="hero-phone" href={`tel:${company.phone}`}>
+                <Phone size={22} aria-hidden="true" />
+                {company.phoneDisplay}
+              </a>
+            </div>
+            <div className="hero-route" aria-label="Regional und bundesweit. Ausland auf Anfrage.">
+              <span className="hero-route-start">Ratzeburg</span>
+              <span className="hero-route-track" aria-hidden="true">
+                <span />
+              </span>
+              <span>Ihr Ziel</span>
+              <p>Regional & bundesweit. Ausland auf Anfrage.</p>
+            </div>
             <a className="hero-discover" href="#fuhrpark">
               Unsere Fahrzeuge entdecken <ArrowDown size={17} aria-hidden="true" />
             </a>
@@ -44,18 +119,13 @@ export default function Home() {
             aria-labelledby="request-title"
           >
             <div className="booking-card">
-              <div className="booking-channel-banner">
-                <WhatsAppIcon size={23} />
-                <span>
-                  Fahrt per WhatsApp anfragen
-                  <small>Direkt an Insel Taxi · ohne Registrierung</small>
-                </span>
-              </div>
               <div className="booking-card-body">
                 <div className="booking-card-title">
-                  <p className="small-label">Ihre nächste Fahrt</p>
+                  <p className="small-label">Das WhatsApp-Formular für Ihre Fahrt</p>
                   <h2 id="request-title">Wohin darf’s gehen?</h2>
-                  <p>Hier eintragen. In WhatsApp senden. Wir antworten persönlich.</p>
+                  <p>
+                    Hier ausfüllen, anschließend in WhatsApp selbst senden. Auch per E-Mail möglich.
+                  </p>
                 </div>
                 <RideForm compact />
               </div>
@@ -72,6 +142,7 @@ export default function Home() {
       <div className="container">
         <Benefits />
       </div>
+      <Fleet />
       <section className="section services-section">
         <div className="container">
           <div className="section-heading">
@@ -85,51 +156,54 @@ export default function Home() {
             </div>
             <TextLink href="/leistungen">Alle Leistungen</TextLink>
           </div>
-          <Services full />
+          <Services />
         </div>
       </section>
-      <Fleet />
-      <section className="section reach-section" aria-labelledby="reach-title">
-        <div className="container reach-layout">
-          <div>
-            <Eyebrow>Hier zu Hause. Überall unterwegs.</Eyebrow>
-            <h2 id="reach-title">
-              Einsteigen.
+      <section className="section feature-section">
+        <div className="container feature-grid">
+          <article className="medical-feature">
+            <HeartPulse size={32} strokeWidth={1.5} aria-hidden="true" />
+            <Eyebrow>Krankenfahrten</Eyebrow>
+            <h2>
+              Ein Termin, der zählt.
               <br />
-              Weiterkommen.
+              Ein persönlicher Kontakt.
             </h2>
             <p>
-              Kurze Wege in Ratzeburg oder eine längere Fahrt: Wir besprechen Ihre Strecke und die
-              passende Abholzeit direkt mit Ihnen.
+              Zum Arzt, in die Klinik oder zur regelmäßigen Behandlung. Wir stimmen Ihre Fahrt
+              direkt mit Ihnen ab.
             </p>
-            <TextLink href="/fahrt-anfragen">Ihre Strecke anfragen</TextLink>
-          </div>
-          <div className="destination-board">
-            <Link href="/taxifahrten">
-              <span>01</span>
-              <div>
-                <strong>Ratzeburg & Umgebung</strong>
-                <small>Für die täglichen Wege</small>
-              </div>
-              <ArrowUpRight aria-hidden="true" />
+            <Link className="text-link" href="/krankenfahrten">
+              Krankenfahrt anfragen <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <Link href="/flughafentransfer">
-              <span>02</span>
-              <div>
-                <strong>Hamburg & Lübeck</strong>
-                <small>Entspannt zum Flughafen</small>
-              </div>
-              <ArrowUpRight aria-hidden="true" />
+            <p className="field-note">
+              Bitte klären Sie eine mögliche Kostenübernahme vorab mit Ihrer Krankenkasse.
+            </p>
+          </article>
+          <article className="airport-feature">
+            <Plane size={32} strokeWidth={1.5} aria-hidden="true" />
+            <Eyebrow>Flughafentransfer</Eyebrow>
+            <h2>
+              Die Reise beginnt
+              <br />
+              an Ihrer Haustür.
+            </h2>
+            <p>
+              Nach Hamburg, Lübeck oder auf Anfrage zu einem weiteren Flughafen. Abholzeit und
+              Gepäck besprechen wir persönlich.
+            </p>
+            <Link className="text-link" href="/flughafentransfer">
+              Transfer anfragen <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <Link href="/geschaeftsfahrten">
-              <span>03</span>
-              <div>
-                <strong>Deutschlandweit</strong>
-                <small>Geschäftlich oder privat · Ausland auf Anfrage</small>
-              </div>
-              <ArrowUpRight aria-hidden="true" />
-            </Link>
-          </div>
+            <div className="airport-tags">
+              <span>
+                Hamburg <b>HAM</b>
+              </span>
+              <span>
+                Lübeck <b>LBC</b>
+              </span>
+            </div>
+          </article>
         </div>
       </section>
       <section className="section process-section">
