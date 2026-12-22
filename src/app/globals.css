@@ -1059,6 +1059,12 @@ button.blase {
 .fahrzeuge {
   padding-block: var(--space-3xl);
 }
+.autos__hinweis {
+  display: block;
+  margin-top: var(--space-xs);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
 .fahrzeuge__satz {
   margin-top: var(--space-md);
   color: var(--color-ink-2);

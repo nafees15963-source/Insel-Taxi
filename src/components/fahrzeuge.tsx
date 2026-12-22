@@ -4,6 +4,7 @@ const autos = [
     name: 'Großraumtaxi',
     plaetze: 'Platz für 8 Gäste',
     text: 'Für Gruppen, Familienfeiern und viel Gepäck.',
+    hinweis: 'Coming soon',
   },
   {
     bild: 'suv',
@@ -36,6 +37,7 @@ export function Fahrzeuge() {
                 <strong>{auto.plaetze}</strong>
                 {auto.text}
               </p>
+              {auto.hinweis && <small className="autos__hinweis">{auto.hinweis}</small>}
             </li>
           ))}
         </ul>
