@@ -1,5 +1,13 @@
 # Analyse und Quellen
 
+## Ortsseite Mölln vom 22.12.2026
+
+- Rechtsgrundlage: § 47 Absatz 2 PBefG, https://www.gesetze-im-internet.de/pbefg/__47.html. Bereithalten nur in der Gemeinde des Betriebssitzes, Fahrten auf vorherige Bestellung auch von anderen Gemeinden aus. Die Seite nennt deshalb Ratzeburg als Betriebssitz und verneint einen Taxistand in Mölln.
+- Anfahrt und Preise: Kreisverordnung vom 25.09.2026, § 1 Absätze 1 und 3, § 2 Absätze 1, 3 und 4 (`public/tarife`). Beispielpreise rechnet `fahrpreis()` aus den Tarifwerten.
+- Entfernungen: OSRM mit Daten von OpenStreetMap, Dezember 2026.
+- Kliniken und Bahnhof: Overture Maps Places (Release 2026-12-16), Rehaportal und Deutsche Rentenversicherung. Der Klinik-Neubau Hellbachtal soll Föhrenkamp und Hellbachtal voraussichtlich 2028 zusammenführen, dann den Text anpassen.
+- Stadtbild: `scripts/relief/stadt.py` mit Mittelpunkt 10.6915, 53.6275, Seehöhe 7,1 m, AZ=20 EL=42 DIST=4150 OFF=-700,330 FOV=22 (breit) und AZ=10 EL=46 DIST=5400 OFF=-60,480 FOV=26 (hoch).
+
 ## Aktualisierung vom 01.11.2026
 
 - Betreiber bestätigt ausdrücklich: Insel Taxi, Inhaber Naeem Ahmed; Zittschower Weg 11a, 23909 Ratzeburg; IK 600138210; Steuernummer 27 001 02189; USt-ID DE221613879. Diese Bestätigung ersetzt die früheren Vorbehalte zu diesen Angaben.

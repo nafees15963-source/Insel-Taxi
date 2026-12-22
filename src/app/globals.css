@@ -698,6 +698,35 @@ button {
   transform: translate(48px, -50%);
 }
 
+/* Mölln: eigenes Stadtbild, die Strecke kommt aus Ratzeburg herein */
+.hero--ort h1 {
+  max-width: 12ch;
+}
+.stadt .schild--her {
+  top: 22%;
+  left: 65%;
+  transform: translate(20px, -50%);
+}
+.stadt .schild--moelln {
+  top: 52.9%;
+  left: 71.2%;
+  transform: translate(18px, -50%);
+}
+.stadt .route__punkt {
+  stroke-width: 3;
+}
+.tarif__text ul {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding-left: 1.2em;
+}
+.preise tbody th small {
+  display: block;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+
 /* Abschnitte wechseln zwischen Weiß und Hellgrau */
 .buchen,
 .fahrten,
@@ -1496,6 +1525,10 @@ button.blase {
   .stadt .schild--ost {
     transform: translate(-30%, 24px);
   }
+  .stadt .schild--her {
+    top: 33%;
+    left: 64.5%;
+  }
 }
 @media (max-width: 720px) {
   :root {
@@ -1577,6 +1610,18 @@ button.blase {
     --b: 118cqw;
     left: -3cqw;
     translate: 0 -62%;
+  }
+  .hero--ort .stadt__bild {
+    translate: 0 -31%;
+  }
+  .stadt .schild--her {
+    top: 38%;
+    left: 45%;
+    transform: translate(20px, -50%);
+  }
+  .stadt .schild--moelln {
+    top: 56.2%;
+    left: 49.5%;
   }
   .stadt__breit {
     display: none;

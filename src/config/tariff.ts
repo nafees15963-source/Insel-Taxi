@@ -32,3 +32,12 @@ export const nightTariff: Tariff = {
   ],
 };
 export const tariffExtras = { largeVehicleMoreThanFourPassengers: 12 };
+
+/** Reiner Kilometerpreis bei freier Fahrt, ohne Wartezeit und Zuschläge. */
+export function fahrpreis(km: number, stufe: Tariff = tariff) {
+  const [erste, danach] = stufe.bands;
+  const grenze = erste.upToKm ?? km;
+  return (
+    (stufe.base ?? 0) + Math.min(km, grenze) * erste.perKm + Math.max(km - grenze, 0) * danach.perKm
+  );
+}

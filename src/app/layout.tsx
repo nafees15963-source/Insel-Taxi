@@ -41,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     email: company.email,
     areaServed: [
       { '@type': 'City', name: 'Ratzeburg' },
+      { '@type': 'City', name: 'Mölln' },
       { '@type': 'Country', name: 'Deutschland' },
       { '@type': 'AdministrativeArea', name: 'Kreis Herzogtum Lauenburg' },
     ],

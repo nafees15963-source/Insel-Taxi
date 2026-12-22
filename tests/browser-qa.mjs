@@ -20,6 +20,7 @@ const seiten = [
   '/flughafentransfer',
   '/fahrt-anfragen',
   '/fahrpreis',
+  '/taxi-moelln',
   '/kontakt',
   '/impressum',
   '/datenschutz',

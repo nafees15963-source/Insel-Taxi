@@ -32,6 +32,7 @@ export function Fuss() {
                 {name}
               </Link>
             ))}
+            <Link href="/taxi-moelln">Taxi für Mölln</Link>
           </nav>
           <nav aria-label="Rechtliches">
             <Link href="/fahrpreis">Tarif</Link>

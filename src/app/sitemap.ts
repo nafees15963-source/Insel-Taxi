@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/fahrpreis',
     '/krankenfahrten',
     '/flughafentransfer',
+    '/taxi-moelln',
     '/kontakt',
     '/impressum',
     '/datenschutz',
