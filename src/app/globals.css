@@ -1192,6 +1192,9 @@ button.blase {
 .wissen {
   padding-block: var(--space-3xl);
 }
+.wissen--sitz {
+  padding-bottom: 0;
+}
 .wissen__raster {
   display: grid;
   gap: var(--space-2xl);
@@ -1626,10 +1629,10 @@ button.blase {
     translate: 0 -62%;
   }
   .hero--ort .stadt__bild {
-    translate: 0 -31%;
+    translate: 0 -34%;
   }
   .stadt .schild--her {
-    top: 38%;
+    top: 40.5%;
     left: 45%;
     transform: translate(20px, -50%);
   }

@@ -1,8 +1,8 @@
 import Link from 'next/link';
+import { Betriebssitz } from '@/components/betriebssitz';
 import { Buchen } from '@/components/buchen';
 import { Ortsbild } from '@/components/ortsbild';
 import { AnrufKnopf, WhatsAppAnfrage } from '@/components/ui';
-import { company } from '@/config/company';
 import { fahrpreis, nightTariff, tariff } from '@/config/tariff';
 
 export const metadata = {
@@ -20,10 +20,6 @@ const fahrten = [
   { von: 'Klinik Hellbachtal', nach: 'DRK-Krankenhaus Ratzeburg', km: 12.7 },
 ];
 const fragen = [
-  {
-    frage: 'Haben Sie einen Taxistand in Mölln?',
-    antwort: `Nein. Unser Betrieb sitzt in Ratzeburg, ${company.street}. Nach Mölln kommen wir, wenn Sie uns vorher bestellen.`,
-  },
   {
     frage: 'Wie schnell sind Sie in Mölln?',
     antwort:
@@ -51,7 +47,10 @@ export default function Page() {
         <Ortsbild ort="moelln" />
         <div className="container hero__text">
           <h1>Ihr Taxi für Mölln kommt aus Ratzeburg</h1>
-          <p>Auf Bestellung holen wir Sie in Mölln ab, Tag und Nacht.</p>
+          <p>
+            Wir sind ein Ratzeburger Unternehmen und holen Sie auf Bestellung in Mölln ab, Tag und
+            Nacht.
+          </p>
           <div className="knoepfe">
             <WhatsAppAnfrage href="#buchen" />
             <AnrufKnopf />
@@ -62,6 +61,7 @@ export default function Page() {
         titel="Fahrt ab Mölln anfragen"
         hinweis="Zum Beispiel Treffpunkt am Bahnhof, Rollator oder Rückfahrt"
       />
+      <Betriebssitz ort="moelln" />
       <section className="tarif preise">
         <div className="container tarif__raster">
           <div className="tarif__text">
@@ -142,8 +142,8 @@ export default function Page() {
             </div>
           </div>
           <div className="fragen">
-            {fragen.map(({ frage, antwort }, i) => (
-              <details key={frage} open={i === 0}>
+            {fragen.map(({ frage, antwort }) => (
+              <details key={frage}>
                 <summary>{frage}</summary>
                 <p>{antwort}</p>
               </details>
