@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/whatsapp-icon';
 import { company } from '@/config/company';
-import { whatsappLink } from '@/lib/booking';
+import { emailLink, whatsappLink } from '@/lib/booking';
 
 export function AnfrageKnopf({
   href = '/#buchen',
@@ -32,6 +32,16 @@ export function AnrufKnopf() {
       <Phone size={22} strokeWidth={1.75} aria-hidden />
       <span className="visually-hidden">Anrufen: </span>
       {company.phoneDisplay}
+    </a>
+  );
+}
+/** Zeigt die Adresse selbst, damit man sie auch abschreiben kann. */
+export function EmailKnopf() {
+  return (
+    <a className="btn btn--rand" href={emailLink()}>
+      <Mail size={22} strokeWidth={1.75} aria-hidden />
+      <span className="visually-hidden">E-Mail schreiben: </span>
+      {company.email}
     </a>
   );
 }

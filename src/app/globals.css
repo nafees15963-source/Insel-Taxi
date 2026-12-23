@@ -772,6 +772,15 @@ button {
   gap: var(--space-lg);
   font-size: var(--text-lg);
 }
+.buchen__mail {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  font-size: var(--text-md);
+}
+.buchen__mail h3 {
+  font-size: var(--text-lg);
+}
 .buchen h1,
 .buchen h2 {
   font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.625rem);
@@ -1681,8 +1690,12 @@ button.blase {
     padding-top: var(--space-lg);
   }
   /* Die Leiste unten hat den Anruf-Knopf schon */
-  .buchen__text .btn {
+  .buchen__text > .btn {
     display: none;
+  }
+  .buchen__mail .btn {
+    width: 100%;
+    padding-inline: var(--space-sm);
   }
   .hero .knoepfe {
     margin-top: var(--space-xs);

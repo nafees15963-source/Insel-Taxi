@@ -1,5 +1,5 @@
 import { Formular } from '@/components/formular';
-import { AnrufKnopf } from '@/components/ui';
+import { AnrufKnopf, EmailKnopf } from '@/components/ui';
 import { company } from '@/config/company';
 import { emailLink, whatsappLink } from '@/lib/booking';
 
@@ -25,6 +25,11 @@ export function Buchen({
             <Titel>{titel}</Titel>
             <p>Soll es sofort losgehen? Dann rufen Sie uns bitte an.</p>
             <AnrufKnopf />
+            <div className="buchen__mail">
+              <h3>Kein WhatsApp? Schreiben Sie eine E-Mail</h3>
+              <p>Wir brauchen Abholort, Ziel, Tag, Uhrzeit und Ihre Telefonnummer.</p>
+              <EmailKnopf />
+            </div>
           </div>
           <noscript>
             <style>{'.chat{display:none!important}'}</style>
