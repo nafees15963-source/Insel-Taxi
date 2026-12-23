@@ -698,19 +698,29 @@ button {
   transform: translate(48px, -50%);
 }
 
-/* Mölln: eigenes Stadtbild, die Strecke kommt aus Ratzeburg herein */
+/* Ortsseiten: eigenes Stadtbild, die Strecke kommt aus Ratzeburg herein */
 .hero--ort h1 {
   max-width: 12ch;
+  hyphens: manual;
 }
 .stadt .schild--her {
   top: 22%;
   left: 65%;
   transform: translate(20px, -50%);
 }
-.stadt .schild--moelln {
+.stadt .schild--ort {
   top: 52.9%;
   left: 71.2%;
   transform: translate(18px, -50%);
+}
+.stadt--gadebusch .schild--her {
+  top: 77%;
+  left: 65%;
+}
+.stadt--gadebusch .schild--ort {
+  top: 48.2%;
+  left: 63.3%;
+  transform: translate(calc(-100% - 16px), -50%);
 }
 .stadt .route__punkt {
   stroke-width: 3;
@@ -1529,6 +1539,10 @@ button.blase {
     top: 33%;
     left: 64.5%;
   }
+  .stadt--gadebusch .schild--her {
+    top: 70%;
+    left: 62%;
+  }
 }
 @media (max-width: 720px) {
   :root {
@@ -1619,9 +1633,21 @@ button.blase {
     left: 45%;
     transform: translate(20px, -50%);
   }
-  .stadt .schild--moelln {
+  .stadt .schild--ort {
     top: 56.2%;
     left: 49.5%;
+  }
+  .hero--ort .stadt--gadebusch .stadt__bild {
+    translate: 0 -32%;
+  }
+  .stadt--gadebusch .schild--her {
+    top: 50.5%;
+    left: 36%;
+  }
+  .stadt--gadebusch .schild--ort {
+    top: 39.5%;
+    left: 41%;
+    transform: translate(-50%, calc(-100% - 6px));
   }
   .stadt__breit {
     display: none;

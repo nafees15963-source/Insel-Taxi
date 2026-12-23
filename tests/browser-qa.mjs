@@ -21,6 +21,7 @@ const seiten = [
   '/fahrt-anfragen',
   '/fahrpreis',
   '/taxi-moelln',
+  '/taxi-gadebusch',
   '/kontakt',
   '/impressum',
   '/datenschutz',

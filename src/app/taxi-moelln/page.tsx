@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Buchen } from '@/components/buchen';
-import { Moelln } from '@/components/moelln';
+import { Ortsbild } from '@/components/ortsbild';
 import { AnrufKnopf, WhatsAppAnfrage } from '@/components/ui';
 import { company } from '@/config/company';
 import { fahrpreis, nightTariff, tariff } from '@/config/tariff';
@@ -48,7 +48,7 @@ export default function Page() {
   return (
     <>
       <header className="hero hero--ort">
-        <Moelln />
+        <Ortsbild ort="moelln" />
         <div className="container hero__text">
           <h1>Ihr Taxi für Mölln kommt aus Ratzeburg</h1>
           <p>Auf Bestellung holen wir Sie in Mölln ab, Tag und Nacht.</p>

@@ -42,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     areaServed: [
       { '@type': 'City', name: 'Ratzeburg' },
       { '@type': 'City', name: 'Mölln' },
+      { '@type': 'City', name: 'Gadebusch' },
       { '@type': 'Country', name: 'Deutschland' },
       { '@type': 'AdministrativeArea', name: 'Kreis Herzogtum Lauenburg' },
     ],

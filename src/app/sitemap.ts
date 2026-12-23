@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/krankenfahrten',
     '/flughafentransfer',
     '/taxi-moelln',
+    '/taxi-gadebusch',
     '/kontakt',
     '/impressum',
     '/datenschutz',

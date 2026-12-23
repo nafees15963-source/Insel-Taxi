@@ -1,5 +1,12 @@
 # Analyse und Quellen
 
+## Ortsseite Gadebusch vom 23.12.2026
+
+- Gadebusch liegt im Landkreis Nordwestmecklenburg, der Kreistarif Herzogtum Lauenburg gilt dort nicht. Die Seite nennt deshalb Entfernungen und keine Preise. Offen: Die Taxenordnung Nordwestmecklenburg 2026 war nicht abrufbar, https://www.nordwestmecklenburg.de/de/datei/anzeigen/id/203864,1105/taxenordnung_2026.pdf.
+- Bereithalten nur in Ratzeburg, Fahrten auf Bestellung: § 47 Absatz 2 PBefG, wie bei Mölln.
+- Entfernungen und Fahrzeiten: OSRM mit Daten von OpenStreetMap, Dezember 2026. Orte: Overture Maps Places (Release 2026-12-16).
+- Stadtbild: `scripts/relief/stadt.py` mit Mittelpunkt 11.1167, 53.7010, Seehöhe 31,5 m, AZ=80 EL=40 DIST=3000 OFF=-300,60 FOV=22 (breit) und AZ=75 EL=44 DIST=4400 OFF=60,-150 FOV=24 (hoch).
+
 ## Ortsseite Mölln vom 22.12.2026
 
 - Rechtsgrundlage: § 47 Absatz 2 PBefG, https://www.gesetze-im-internet.de/pbefg/__47.html. Bereithalten nur in der Gemeinde des Betriebssitzes, Fahrten auf vorherige Bestellung auch von anderen Gemeinden aus. Die Seite nennt deshalb Ratzeburg als Betriebssitz und verneint einen Taxistand in Mölln.
