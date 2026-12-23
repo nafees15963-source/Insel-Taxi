@@ -1,6 +1,17 @@
 import type { NextConfig } from 'next';
 const config: NextConfig = {
   poweredByHeader: false,
+  // Die alte Domain gehört zum selben Betreiber und führt nur noch auf die Ortsseite.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(?:www\\.)?taxigadebusch\\.de' }],
+        destination: 'https://www.inseltaxi-ratzeburg.de/taxi-gadebusch',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
